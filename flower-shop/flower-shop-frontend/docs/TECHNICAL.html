@@ -1,0 +1,2647 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TECHNICAL.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/*
+
+Arduino® Light Theme - Stefania Mellai <s.mellai@arduino.cc>
+
+*/
+
+.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 0.5em;
+  background: #FFFFFF;
+}
+
+.hljs,
+.hljs-subst {
+  color: #434f54;
+}
+
+.hljs-keyword,
+.hljs-attribute,
+.hljs-selector-tag,
+.hljs-doctag,
+.hljs-name {
+  color: #00979D;
+}
+
+.hljs-built_in,
+.hljs-literal,
+.hljs-bullet,
+.hljs-code,
+.hljs-addition {
+  color: #D35400;
+}
+
+.hljs-regexp,
+.hljs-symbol,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-link,
+.hljs-selector-attr,
+.hljs-selector-pseudo {
+  color: #00979D;
+}
+
+.hljs-type,
+.hljs-string,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-quote,
+.hljs-template-tag,
+.hljs-deletion {
+  color: #005C5F;
+}
+
+.hljs-title,
+.hljs-section {
+  color: #880000;
+  font-weight: bold;
+}
+
+.hljs-comment {
+  color: rgba(149,165,166,.8);
+}
+
+.hljs-meta-keyword {
+  color: #728E00;
+}
+
+.hljs-meta {
+  color: #434f54;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: bold;
+}
+
+.hljs-function {
+  color: #728E00;
+}
+
+.hljs-number {
+  color: #8A7B52;  
+}
+
+</style>
+
+<style>
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family:   "HelveticaNeue-Light", sans-serif, "宋体","Segoe WPC", "Segoe UI", "SFUIText-Light","Droid Sans Fallback";
+	font-size: 18px;
+	padding: 0 12px;
+	line-height: 1.6;
+	word-wrap: break-word;
+	color: #333333;
+}
+
+.content-wrapper{
+	max-width: 860px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	color: #4080D0;
+	text-decoration: none;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom: 1px solid #eee;
+}
+
+
+h2{
+	padding-bottom: .3em;
+    font-size: 2em;
+    line-height: 1.225;
+    border-bottom: 1px solid #eee;
+}
+
+h3{
+	font-size: 1.75em;
+    line-height: 1.225;
+}
+
+h1, h2, h3 {
+	font-weight: bold;
+}
+
+h1 code,
+h2 code,
+h3 code,
+h4 code,
+h5 code,
+h6 code {
+	font-size: inherit;
+	line-height: auto;
+}
+
+a:hover {
+	color: #4080D0;
+	text-decoration: underline;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left: 5px solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 14px;
+	line-height: 19px;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+.mac code {
+	font-size: 12px;
+	line-height: 18px;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+/** Theming */
+
+.vscode-light,
+.vscode-light pre code {
+	color: rgb(30, 30, 30);
+}
+
+.vscode-dark,
+.vscode-dark pre code {
+	color: #DDD;
+}
+
+.vscode-high-contrast,
+.vscode-high-contrast pre code {
+	color: white;
+}
+
+.vscode-light code {
+	color: #A31515;
+}
+
+.vscode-dark code {
+	color: #D7BA7D;
+}
+
+.vscode-light pre:not(.hljs),
+.vscode-light code > div {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre:not(.hljs),
+.vscode-dark code > div {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre:not(.hljs),
+.vscode-high-contrast code > div {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+.vscode-light blockquote,
+.vscode-dark blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.vscode-high-contrast blockquote {
+	background: transparent;
+	border-color: #fff;
+}
+</style>
+
+<style>
+/* Obsidian syntax defaults for legacy export (PDF / HTML / DOCX) */
+
+.callout {
+	--callout-accent: #0969da;
+	margin: 12px 0;
+	border-radius: 6px;
+	border-left: 4px solid var(--callout-accent);
+	background: rgba(9, 105, 218, 0.08);
+	color: #333333;
+	overflow: hidden;
+}
+
+.callout[data-callout="note"],
+.callout[data-callout="abstract"],
+.callout[data-callout="info"],
+.callout[data-callout="todo"],
+.callout[data-subtype="note"],
+.callout[data-subtype="abstract"],
+.callout[data-subtype="info"],
+.callout[data-subtype="todo"],
+.callout[data-callout="note" i],
+.callout[data-callout="abstract" i],
+.callout[data-callout="info" i],
+.callout[data-callout="todo" i],
+.callout[data-subtype="note" i],
+.callout[data-subtype="abstract" i],
+.callout[data-subtype="info" i],
+.callout[data-subtype="todo" i] {
+	--callout-accent: #0969da;
+	border-left-color: #0969da;
+	background: rgba(9, 105, 218, 0.08);
+}
+
+.callout[data-callout="tip"],
+.callout[data-callout="hint"],
+.callout[data-subtype="tip"],
+.callout[data-subtype="hint"],
+.callout[data-callout="tip" i],
+.callout[data-callout="hint" i],
+.callout[data-subtype="tip" i],
+.callout[data-subtype="hint" i] {
+	--callout-accent: #116329;
+	border-left-color: #116329;
+	background: rgba(17, 99, 41, 0.08);
+}
+
+.callout[data-callout="important"],
+.callout[data-subtype="important"],
+.callout[data-callout="important" i],
+.callout[data-subtype="important" i] {
+	--callout-accent: #8250df;
+	border-left-color: #8250df;
+	background: rgba(130, 80, 223, 0.08);
+}
+
+.callout[data-callout="warning"],
+.callout[data-subtype="warning"],
+.callout[data-callout="warning" i],
+.callout[data-subtype="warning" i] {
+	--callout-accent: #bc4c00;
+	border-left-color: #bc4c00;
+	background: rgba(188, 76, 0, 0.08);
+}
+
+.callout[data-callout="caution"],
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="bug"],
+.callout[data-callout="fail"],
+.callout[data-subtype="caution"],
+.callout[data-subtype="danger"],
+.callout[data-subtype="error"],
+.callout[data-subtype="bug"],
+.callout[data-subtype="fail"],
+.callout[data-callout="caution" i],
+.callout[data-callout="danger" i],
+.callout[data-callout="error" i],
+.callout[data-callout="bug" i],
+.callout[data-callout="fail" i],
+.callout[data-subtype="caution" i],
+.callout[data-subtype="danger" i],
+.callout[data-subtype="error" i],
+.callout[data-subtype="bug" i],
+.callout[data-subtype="fail" i] {
+	--callout-accent: #cf222e;
+	border-left-color: #cf222e;
+	background: rgba(207, 34, 46, 0.08);
+}
+
+.callout[data-callout="question"],
+.callout[data-callout="help"],
+.callout[data-callout="faq"],
+.callout[data-subtype="question"],
+.callout[data-subtype="help"],
+.callout[data-subtype="faq"],
+.callout[data-callout="question" i],
+.callout[data-callout="help" i],
+.callout[data-callout="faq" i],
+.callout[data-subtype="question" i],
+.callout[data-subtype="help" i],
+.callout[data-subtype="faq" i] {
+	--callout-accent: #9a6700;
+	border-left-color: #9a6700;
+	background: rgba(154, 103, 0, 0.08);
+}
+
+.callout .callout-title,
+.callout .callout-info {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 14px 0;
+	margin-bottom: 10px;
+	color: var(--callout-accent);
+}
+
+.callout .callout-title-icon,
+.callout .callout-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	color: var(--callout-accent);
+}
+
+.callout .callout-title-icon svg {
+	width: 16px;
+	height: 16px;
+}
+
+.callout .callout-title-inner,
+.callout .callout-info > .callout-title {
+	font-weight: 700;
+	font-size: 0.95em;
+	line-height: 1.35;
+	color: var(--callout-accent);
+}
+
+.callout .callout-content {
+	padding: 6px 14px 12px;
+	color: #333333;
+}
+
+.callout .callout-content > :first-child {
+	margin-top: 0;
+}
+
+.callout .callout-content > :last-child {
+	margin-bottom: 0;
+}
+
+.obsidian-wikilink {
+	color: #7c3aed;
+	text-decoration: underline;
+}
+
+.obsidian-wikilink-embed {
+	display: inline-block;
+	padding: 2px 8px;
+	border: 1px dashed #d0d7de;
+	border-radius: 4px;
+	color: #7c3aed;
+}
+
+.obsidian-tag {
+	color: #7c3aed;
+	background: rgba(124, 58, 237, 0.12);
+	border-radius: 4px;
+	padding: 0 4px;
+}
+
+mark {
+	background: rgba(154, 103, 0, 0.35);
+	color: inherit;
+	padding: 0 2px;
+	border-radius: 2px;
+}
+
+[data-type="yaml-front-matter"] {
+	margin: 0 0 16px;
+}
+
+.vditor-properties {
+	border: 1px solid #d0d7de;
+	border-radius: 8px;
+	background: #f6f8fa;
+	overflow: hidden;
+}
+
+.vditor-properties__heading {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	border-bottom: 1px solid #d0d7de;
+	background: #f3f4f6;
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: #6b7280;
+}
+
+.vditor-properties__heading-icon::before {
+	content: "☰";
+	opacity: 0.75;
+}
+
+.vditor-properties__table {
+	display: flex;
+	flex-direction: column;
+}
+
+.vditor-properties__row {
+	display: grid;
+	grid-template-columns: minmax(120px, 34%) 1fr;
+	gap: 8px 12px;
+	align-items: start;
+	padding: 8px 12px;
+	border-top: 1px solid rgba(208, 215, 222, 0.45);
+}
+
+.vditor-properties__row:first-child {
+	border-top: none;
+}
+
+.vditor-properties__key {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	color: #6b7280;
+	font-size: 0.85rem;
+}
+
+.vditor-properties__key-icon {
+	flex-shrink: 0;
+	width: 14px;
+	height: 14px;
+	opacity: 0.72;
+	text-align: center;
+}
+
+.vditor-properties__key-icon[data-icon="tag"]::before { content: "#"; }
+.vditor-properties__key-icon[data-icon="alias"]::before { content: "⛓"; }
+.vditor-properties__key-icon[data-icon="date"]::before { content: "📅"; }
+.vditor-properties__key-icon[data-icon="toggle"]::before { content: "◉"; }
+.vditor-properties__key-icon[data-icon="number"]::before { content: "#"; }
+.vditor-properties__key-icon[data-icon="list"]::before { content: "≡"; }
+.vditor-properties__key-icon[data-icon="text"]::before { content: "T"; }
+
+.vditor-properties__key-label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.vditor-properties__value {
+	min-width: 0;
+	font-size: 0.92rem;
+	color: #333333;
+	word-break: break-word;
+}
+
+.vditor-properties__value--tags,
+.vditor-properties__value--aliases {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.vditor-properties__value--aliases {
+	gap: 6px;
+}
+
+.vditor-properties__list {
+	margin: 0;
+	padding-left: 1.1rem;
+}
+
+.vditor-properties__checkbox {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	margin-right: 6px;
+	border: 1px solid #d0d7de;
+	border-radius: 3px;
+	vertical-align: -2px;
+	background: #ffffff;
+}
+
+.vditor-properties__checkbox[is-checked="true"] {
+	background: #7c3aed;
+	border-color: #7c3aed;
+	box-shadow: inset 0 0 0 2px #ffffff;
+}
+
+.vditor-properties__empty {
+	opacity: 0.45;
+}
+
+</style>
+
+<style>
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+.table-of-contents li{
+	list-style-type: initial;
+}
+
+</style>
+
+<style>
+@font-face{font-display:block;font-family:KaTeX_AMS;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_AMS-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_AMS-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_AMS-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Caligraphic;font-style:normal;font-weight:700;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Caligraphic-Bold.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Caligraphic-Bold.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Caligraphic-Bold.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Caligraphic;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Caligraphic-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Caligraphic-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Caligraphic-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Fraktur;font-style:normal;font-weight:700;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Fraktur-Bold.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Fraktur-Bold.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Fraktur-Bold.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Fraktur;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Fraktur-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Fraktur-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Fraktur-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:normal;font-weight:700;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Bold.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Bold.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Bold.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:italic;font-weight:700;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-BoldItalic.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-BoldItalic.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-BoldItalic.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:italic;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Italic.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Italic.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Italic.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Math;font-style:italic;font-weight:700;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Math-BoldItalic.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Math-BoldItalic.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Math-BoldItalic.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Math;font-style:italic;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Math-Italic.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Math-Italic.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Math-Italic.ttf") format("truetype")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:normal;font-weight:700;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Bold.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Bold.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Bold.ttf") format("truetype")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:italic;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Italic.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Italic.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Italic.ttf") format("truetype")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Script;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Script-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Script-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Script-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size1;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size1-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size1-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size1-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size2;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size2-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size2-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size2-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size3;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size3-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size3-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size3-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size4;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size4-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size4-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size4-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Typewriter;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Typewriter-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Typewriter-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Typewriter-Regular.ttf") format("truetype")}.katex{font:normal 1.21em KaTeX_Main,Times New Roman,serif;line-height:1.2;position:relative;text-indent:0;text-rendering:auto}.katex *{-ms-high-contrast-adjust:none!important;border-color:currentColor}.katex .katex-version:after{content:"0.16.47"}.katex .katex-mathml{border:0;-webkit-clip-path:inset(50%);clip-path:inset(50%);height:1px;overflow:hidden;padding:0;position:absolute;width:1px}.katex .katex-html>.newline{display:block}.katex .base{position:relative;white-space:nowrap;width:-webkit-min-content;width:-moz-min-content;width:min-content}.katex .base,.katex .strut{display:inline-block}.katex .textbf{font-weight:700}.katex .textit{font-style:italic}.katex .textrm{font-family:KaTeX_Main}.katex .textsf{font-family:KaTeX_SansSerif}.katex .texttt{font-family:KaTeX_Typewriter}.katex .mathnormal{font-family:KaTeX_Math;font-style:italic}.katex .mathit{font-family:KaTeX_Main;font-style:italic}.katex .mathrm{font-style:normal}.katex .mathbf{font-family:KaTeX_Main;font-weight:700}.katex .boldsymbol{font-family:KaTeX_Math;font-style:italic;font-weight:700}.katex .amsrm,.katex .mathbb,.katex .textbb{font-family:KaTeX_AMS}.katex .mathcal{font-family:KaTeX_Caligraphic}.katex .mathfrak,.katex .textfrak{font-family:KaTeX_Fraktur}.katex .mathboldfrak,.katex .textboldfrak{font-family:KaTeX_Fraktur;font-weight:700}.katex .mathtt{font-family:KaTeX_Typewriter}.katex .mathscr,.katex .textscr{font-family:KaTeX_Script}.katex .mathsf,.katex .textsf{font-family:KaTeX_SansSerif}.katex .mathboldsf,.katex .textboldsf{font-family:KaTeX_SansSerif;font-weight:700}.katex .mathitsf,.katex .mathsfit,.katex .textitsf{font-family:KaTeX_SansSerif;font-style:italic}.katex .mainrm{font-family:KaTeX_Main;font-style:normal}.katex .vlist-t{border-collapse:collapse;display:inline-table;table-layout:fixed}.katex .vlist-r{display:table-row}.katex .vlist{display:table-cell;position:relative;vertical-align:bottom}.katex .vlist>span{display:block;height:0;position:relative}.katex .vlist>span>span{display:inline-block}.katex .vlist>span>.pstrut{overflow:hidden;width:0}.katex .vlist-t2{margin-right:-2px}.katex .vlist-s{display:table-cell;font-size:1px;min-width:2px;vertical-align:bottom;width:2px}.katex .vbox{align-items:baseline;display:inline-flex;flex-direction:column}.katex .hbox{width:100%}.katex .hbox,.katex .thinbox{display:inline-flex;flex-direction:row}.katex .thinbox{max-width:0;width:0}.katex .msupsub{text-align:left}.katex .mfrac>span>span{text-align:center}.katex .mfrac .frac-line{border-bottom-style:solid;display:inline-block;width:100%}.katex .hdashline,.katex .hline,.katex .mfrac .frac-line,.katex .overline .overline-line,.katex .rule,.katex .underline .underline-line{min-height:1px}.katex .mspace{display:inline-block}.katex .smash{display:inline;line-height:0}.katex .clap,.katex .llap,.katex .rlap{position:relative;width:0}.katex .clap>.inner,.katex .llap>.inner,.katex .rlap>.inner{position:absolute}.katex .clap>.fix,.katex .llap>.fix,.katex .rlap>.fix{display:inline-block}.katex .llap>.inner{right:0}.katex .clap>.inner,.katex .rlap>.inner{left:0}.katex .clap>.inner>span{margin-left:-50%;margin-right:50%}.katex .rule{border:0 solid;display:inline-block;position:relative}.katex .hline,.katex .overline .overline-line,.katex .underline .underline-line{border-bottom-style:solid;display:inline-block;width:100%}.katex .hdashline{border-bottom-style:dashed;display:inline-block;width:100%}.katex .sqrt>.root{margin-left:.2777777778em;margin-right:-.5555555556em}.katex .fontsize-ensurer.reset-size1.size1,.katex .sizing.reset-size1.size1{font-size:1em}.katex .fontsize-ensurer.reset-size1.size2,.katex .sizing.reset-size1.size2{font-size:1.2em}.katex .fontsize-ensurer.reset-size1.size3,.katex .sizing.reset-size1.size3{font-size:1.4em}.katex .fontsize-ensurer.reset-size1.size4,.katex .sizing.reset-size1.size4{font-size:1.6em}.katex .fontsize-ensurer.reset-size1.size5,.katex .sizing.reset-size1.size5{font-size:1.8em}.katex .fontsize-ensurer.reset-size1.size6,.katex .sizing.reset-size1.size6{font-size:2em}.katex .fontsize-ensurer.reset-size1.size7,.katex .sizing.reset-size1.size7{font-size:2.4em}.katex .fontsize-ensurer.reset-size1.size8,.katex .sizing.reset-size1.size8{font-size:2.88em}.katex .fontsize-ensurer.reset-size1.size9,.katex .sizing.reset-size1.size9{font-size:3.456em}.katex .fontsize-ensurer.reset-size1.size10,.katex .sizing.reset-size1.size10{font-size:4.148em}.katex .fontsize-ensurer.reset-size1.size11,.katex .sizing.reset-size1.size11{font-size:4.976em}.katex .fontsize-ensurer.reset-size2.size1,.katex .sizing.reset-size2.size1{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size2.size2,.katex .sizing.reset-size2.size2{font-size:1em}.katex .fontsize-ensurer.reset-size2.size3,.katex .sizing.reset-size2.size3{font-size:1.1666666667em}.katex .fontsize-ensurer.reset-size2.size4,.katex .sizing.reset-size2.size4{font-size:1.3333333333em}.katex .fontsize-ensurer.reset-size2.size5,.katex .sizing.reset-size2.size5{font-size:1.5em}.katex .fontsize-ensurer.reset-size2.size6,.katex .sizing.reset-size2.size6{font-size:1.6666666667em}.katex .fontsize-ensurer.reset-size2.size7,.katex .sizing.reset-size2.size7{font-size:2em}.katex .fontsize-ensurer.reset-size2.size8,.katex .sizing.reset-size2.size8{font-size:2.4em}.katex .fontsize-ensurer.reset-size2.size9,.katex .sizing.reset-size2.size9{font-size:2.88em}.katex .fontsize-ensurer.reset-size2.size10,.katex .sizing.reset-size2.size10{font-size:3.4566666667em}.katex .fontsize-ensurer.reset-size2.size11,.katex .sizing.reset-size2.size11{font-size:4.1466666667em}.katex .fontsize-ensurer.reset-size3.size1,.katex .sizing.reset-size3.size1{font-size:.7142857143em}.katex .fontsize-ensurer.reset-size3.size2,.katex .sizing.reset-size3.size2{font-size:.8571428571em}.katex .fontsize-ensurer.reset-size3.size3,.katex .sizing.reset-size3.size3{font-size:1em}.katex .fontsize-ensurer.reset-size3.size4,.katex .sizing.reset-size3.size4{font-size:1.1428571429em}.katex .fontsize-ensurer.reset-size3.size5,.katex .sizing.reset-size3.size5{font-size:1.2857142857em}.katex .fontsize-ensurer.reset-size3.size6,.katex .sizing.reset-size3.size6{font-size:1.4285714286em}.katex .fontsize-ensurer.reset-size3.size7,.katex .sizing.reset-size3.size7{font-size:1.7142857143em}.katex .fontsize-ensurer.reset-size3.size8,.katex .sizing.reset-size3.size8{font-size:2.0571428571em}.katex .fontsize-ensurer.reset-size3.size9,.katex .sizing.reset-size3.size9{font-size:2.4685714286em}.katex .fontsize-ensurer.reset-size3.size10,.katex .sizing.reset-size3.size10{font-size:2.9628571429em}.katex .fontsize-ensurer.reset-size3.size11,.katex .sizing.reset-size3.size11{font-size:3.5542857143em}.katex .fontsize-ensurer.reset-size4.size1,.katex .sizing.reset-size4.size1{font-size:.625em}.katex .fontsize-ensurer.reset-size4.size2,.katex .sizing.reset-size4.size2{font-size:.75em}.katex .fontsize-ensurer.reset-size4.size3,.katex .sizing.reset-size4.size3{font-size:.875em}.katex .fontsize-ensurer.reset-size4.size4,.katex .sizing.reset-size4.size4{font-size:1em}.katex .fontsize-ensurer.reset-size4.size5,.katex .sizing.reset-size4.size5{font-size:1.125em}.katex .fontsize-ensurer.reset-size4.size6,.katex .sizing.reset-size4.size6{font-size:1.25em}.katex .fontsize-ensurer.reset-size4.size7,.katex .sizing.reset-size4.size7{font-size:1.5em}.katex .fontsize-ensurer.reset-size4.size8,.katex .sizing.reset-size4.size8{font-size:1.8em}.katex .fontsize-ensurer.reset-size4.size9,.katex .sizing.reset-size4.size9{font-size:2.16em}.katex .fontsize-ensurer.reset-size4.size10,.katex .sizing.reset-size4.size10{font-size:2.5925em}.katex .fontsize-ensurer.reset-size4.size11,.katex .sizing.reset-size4.size11{font-size:3.11em}.katex .fontsize-ensurer.reset-size5.size1,.katex .sizing.reset-size5.size1{font-size:.5555555556em}.katex .fontsize-ensurer.reset-size5.size2,.katex .sizing.reset-size5.size2{font-size:.6666666667em}.katex .fontsize-ensurer.reset-size5.size3,.katex .sizing.reset-size5.size3{font-size:.7777777778em}.katex .fontsize-ensurer.reset-size5.size4,.katex .sizing.reset-size5.size4{font-size:.8888888889em}.katex .fontsize-ensurer.reset-size5.size5,.katex .sizing.reset-size5.size5{font-size:1em}.katex .fontsize-ensurer.reset-size5.size6,.katex .sizing.reset-size5.size6{font-size:1.1111111111em}.katex .fontsize-ensurer.reset-size5.size7,.katex .sizing.reset-size5.size7{font-size:1.3333333333em}.katex .fontsize-ensurer.reset-size5.size8,.katex .sizing.reset-size5.size8{font-size:1.6em}.katex .fontsize-ensurer.reset-size5.size9,.katex .sizing.reset-size5.size9{font-size:1.92em}.katex .fontsize-ensurer.reset-size5.size10,.katex .sizing.reset-size5.size10{font-size:2.3044444444em}.katex .fontsize-ensurer.reset-size5.size11,.katex .sizing.reset-size5.size11{font-size:2.7644444444em}.katex .fontsize-ensurer.reset-size6.size1,.katex .sizing.reset-size6.size1{font-size:.5em}.katex .fontsize-ensurer.reset-size6.size2,.katex .sizing.reset-size6.size2{font-size:.6em}.katex .fontsize-ensurer.reset-size6.size3,.katex .sizing.reset-size6.size3{font-size:.7em}.katex .fontsize-ensurer.reset-size6.size4,.katex .sizing.reset-size6.size4{font-size:.8em}.katex .fontsize-ensurer.reset-size6.size5,.katex .sizing.reset-size6.size5{font-size:.9em}.katex .fontsize-ensurer.reset-size6.size6,.katex .sizing.reset-size6.size6{font-size:1em}.katex .fontsize-ensurer.reset-size6.size7,.katex .sizing.reset-size6.size7{font-size:1.2em}.katex .fontsize-ensurer.reset-size6.size8,.katex .sizing.reset-size6.size8{font-size:1.44em}.katex .fontsize-ensurer.reset-size6.size9,.katex .sizing.reset-size6.size9{font-size:1.728em}.katex .fontsize-ensurer.reset-size6.size10,.katex .sizing.reset-size6.size10{font-size:2.074em}.katex .fontsize-ensurer.reset-size6.size11,.katex .sizing.reset-size6.size11{font-size:2.488em}.katex .fontsize-ensurer.reset-size7.size1,.katex .sizing.reset-size7.size1{font-size:.4166666667em}.katex .fontsize-ensurer.reset-size7.size2,.katex .sizing.reset-size7.size2{font-size:.5em}.katex .fontsize-ensurer.reset-size7.size3,.katex .sizing.reset-size7.size3{font-size:.5833333333em}.katex .fontsize-ensurer.reset-size7.size4,.katex .sizing.reset-size7.size4{font-size:.6666666667em}.katex .fontsize-ensurer.reset-size7.size5,.katex .sizing.reset-size7.size5{font-size:.75em}.katex .fontsize-ensurer.reset-size7.size6,.katex .sizing.reset-size7.size6{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size7.size7,.katex .sizing.reset-size7.size7{font-size:1em}.katex .fontsize-ensurer.reset-size7.size8,.katex .sizing.reset-size7.size8{font-size:1.2em}.katex .fontsize-ensurer.reset-size7.size9,.katex .sizing.reset-size7.size9{font-size:1.44em}.katex .fontsize-ensurer.reset-size7.size10,.katex .sizing.reset-size7.size10{font-size:1.7283333333em}.katex .fontsize-ensurer.reset-size7.size11,.katex .sizing.reset-size7.size11{font-size:2.0733333333em}.katex .fontsize-ensurer.reset-size8.size1,.katex .sizing.reset-size8.size1{font-size:.3472222222em}.katex .fontsize-ensurer.reset-size8.size2,.katex .sizing.reset-size8.size2{font-size:.4166666667em}.katex .fontsize-ensurer.reset-size8.size3,.katex .sizing.reset-size8.size3{font-size:.4861111111em}.katex .fontsize-ensurer.reset-size8.size4,.katex .sizing.reset-size8.size4{font-size:.5555555556em}.katex .fontsize-ensurer.reset-size8.size5,.katex .sizing.reset-size8.size5{font-size:.625em}.katex .fontsize-ensurer.reset-size8.size6,.katex .sizing.reset-size8.size6{font-size:.6944444444em}.katex .fontsize-ensurer.reset-size8.size7,.katex .sizing.reset-size8.size7{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size8.size8,.katex .sizing.reset-size8.size8{font-size:1em}.katex .fontsize-ensurer.reset-size8.size9,.katex .sizing.reset-size8.size9{font-size:1.2em}.katex .fontsize-ensurer.reset-size8.size10,.katex .sizing.reset-size8.size10{font-size:1.4402777778em}.katex .fontsize-ensurer.reset-size8.size11,.katex .sizing.reset-size8.size11{font-size:1.7277777778em}.katex .fontsize-ensurer.reset-size9.size1,.katex .sizing.reset-size9.size1{font-size:.2893518519em}.katex .fontsize-ensurer.reset-size9.size2,.katex .sizing.reset-size9.size2{font-size:.3472222222em}.katex .fontsize-ensurer.reset-size9.size3,.katex .sizing.reset-size9.size3{font-size:.4050925926em}.katex .fontsize-ensurer.reset-size9.size4,.katex .sizing.reset-size9.size4{font-size:.462962963em}.katex .fontsize-ensurer.reset-size9.size5,.katex .sizing.reset-size9.size5{font-size:.5208333333em}.katex .fontsize-ensurer.reset-size9.size6,.katex .sizing.reset-size9.size6{font-size:.5787037037em}.katex .fontsize-ensurer.reset-size9.size7,.katex .sizing.reset-size9.size7{font-size:.6944444444em}.katex .fontsize-ensurer.reset-size9.size8,.katex .sizing.reset-size9.size8{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size9.size9,.katex .sizing.reset-size9.size9{font-size:1em}.katex .fontsize-ensurer.reset-size9.size10,.katex .sizing.reset-size9.size10{font-size:1.2002314815em}.katex .fontsize-ensurer.reset-size9.size11,.katex .sizing.reset-size9.size11{font-size:1.4398148148em}.katex .fontsize-ensurer.reset-size10.size1,.katex .sizing.reset-size10.size1{font-size:.2410800386em}.katex .fontsize-ensurer.reset-size10.size2,.katex .sizing.reset-size10.size2{font-size:.2892960463em}.katex .fontsize-ensurer.reset-size10.size3,.katex .sizing.reset-size10.size3{font-size:.337512054em}.katex .fontsize-ensurer.reset-size10.size4,.katex .sizing.reset-size10.size4{font-size:.3857280617em}.katex .fontsize-ensurer.reset-size10.size5,.katex .sizing.reset-size10.size5{font-size:.4339440694em}.katex .fontsize-ensurer.reset-size10.size6,.katex .sizing.reset-size10.size6{font-size:.4821600771em}.katex .fontsize-ensurer.reset-size10.size7,.katex .sizing.reset-size10.size7{font-size:.5785920926em}.katex .fontsize-ensurer.reset-size10.size8,.katex .sizing.reset-size10.size8{font-size:.6943105111em}.katex .fontsize-ensurer.reset-size10.size9,.katex .sizing.reset-size10.size9{font-size:.8331726133em}.katex .fontsize-ensurer.reset-size10.size10,.katex .sizing.reset-size10.size10{font-size:1em}.katex .fontsize-ensurer.reset-size10.size11,.katex .sizing.reset-size10.size11{font-size:1.1996142719em}.katex .fontsize-ensurer.reset-size11.size1,.katex .sizing.reset-size11.size1{font-size:.2009646302em}.katex .fontsize-ensurer.reset-size11.size2,.katex .sizing.reset-size11.size2{font-size:.2411575563em}.katex .fontsize-ensurer.reset-size11.size3,.katex .sizing.reset-size11.size3{font-size:.2813504823em}.katex .fontsize-ensurer.reset-size11.size4,.katex .sizing.reset-size11.size4{font-size:.3215434084em}.katex .fontsize-ensurer.reset-size11.size5,.katex .sizing.reset-size11.size5{font-size:.3617363344em}.katex .fontsize-ensurer.reset-size11.size6,.katex .sizing.reset-size11.size6{font-size:.4019292605em}.katex .fontsize-ensurer.reset-size11.size7,.katex .sizing.reset-size11.size7{font-size:.4823151125em}.katex .fontsize-ensurer.reset-size11.size8,.katex .sizing.reset-size11.size8{font-size:.578778135em}.katex .fontsize-ensurer.reset-size11.size9,.katex .sizing.reset-size11.size9{font-size:.6945337621em}.katex .fontsize-ensurer.reset-size11.size10,.katex .sizing.reset-size11.size10{font-size:.8336012862em}.katex .fontsize-ensurer.reset-size11.size11,.katex .sizing.reset-size11.size11{font-size:1em}.katex .delimsizing.size1{font-family:KaTeX_Size1}.katex .delimsizing.size2{font-family:KaTeX_Size2}.katex .delimsizing.size3{font-family:KaTeX_Size3}.katex .delimsizing.size4{font-family:KaTeX_Size4}.katex .delimsizing.mult .delim-size1>span{font-family:KaTeX_Size1}.katex .delimsizing.mult .delim-size4>span{font-family:KaTeX_Size4}.katex .nulldelimiter{display:inline-block;width:.12em}.katex .delimcenter,.katex .op-symbol{position:relative}.katex .op-symbol.small-op{font-family:KaTeX_Size1}.katex .op-symbol.large-op{font-family:KaTeX_Size2}.katex .accent>.vlist-t,.katex .op-limits>.vlist-t{text-align:center}.katex .accent .accent-body{position:relative}.katex .accent .accent-body:not(.accent-full){width:0}.katex .overlay{display:block}.katex .mtable .vertical-separator{display:inline-block;min-width:1px}.katex .mtable .arraycolsep{display:inline-block}.katex .mtable .col-align-c>.vlist-t{text-align:center}.katex .mtable .col-align-l>.vlist-t{text-align:left}.katex .mtable .col-align-r>.vlist-t{text-align:right}.katex .svg-align{text-align:left}.katex svg{fill:currentColor;stroke:currentColor;display:block;height:inherit;position:absolute;width:100%}.katex svg path{stroke:none}.katex svg{fill-rule:nonzero;fill-opacity:1;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1}.katex img{border-style:none;max-height:none;max-width:none;min-height:0;min-width:0}.katex .stretchy{display:block;overflow:hidden;position:relative;width:100%}.katex .stretchy:after,.katex .stretchy:before{content:""}.katex .hide-tail{overflow:hidden;position:relative;width:100%}.katex .halfarrow-left{left:0;overflow:hidden;position:absolute;width:50.2%}.katex .halfarrow-right{overflow:hidden;position:absolute;right:0;width:50.2%}.katex .brace-left{left:0;overflow:hidden;position:absolute;width:25.1%}.katex .brace-center{left:25%;overflow:hidden;position:absolute;width:50%}.katex .brace-right{overflow:hidden;position:absolute;right:0;width:25.1%}.katex .x-arrow-pad{padding:0 .5em}.katex .cd-arrow-pad{padding:0 .55556em 0 .27778em}.katex .mover,.katex .munder,.katex .x-arrow{text-align:center}.katex .boxpad{padding:0 .3em}.katex .fbox,.katex .fcolorbox{border:.04em solid;box-sizing:border-box}.katex .cancel-pad{padding:0 .2em}.katex .cancel-lap{margin-left:-.2em;margin-right:-.2em}.katex .sout{border-bottom-style:solid;border-bottom-width:.08em}.katex .angl{border-right:.049em solid;border-top:.049em solid;box-sizing:border-box;margin-right:.03889em}.katex .anglpad{padding:0 .03889em}.katex .eqn-num:before{content:"(" counter(katexEqnNo) ")";counter-increment:katexEqnNo}.katex .mml-eqn-num:before{content:"(" counter(mmlEqnNo) ")";counter-increment:mmlEqnNo}.katex .mtr-glue{width:50%}.katex .cd-vert-arrow{display:inline-block;position:relative}.katex .cd-label-left{display:inline-block;position:absolute;right:calc(50% + .3em);text-align:left}.katex .cd-label-right{display:inline-block;left:calc(50% + .3em);position:absolute;text-align:right}.katex-display{display:block;margin:1em 0;text-align:center}.katex-display>.katex{display:block;text-align:center;white-space:nowrap}.katex-display>.katex>.katex-html{display:block;position:relative}.katex-display>.katex>.katex-html>.tag{position:absolute;right:0}.katex-display.leqno>.katex>.katex-html>.tag{left:0;right:auto}.katex-display.fleqn>.katex{padding-left:2em;text-align:left}body{counter-reset:katexEqnNo mmlEqnNo}
+
+</style>
+<style>
+body {
+    padding-top: 25px;
+}
+</style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <h1 id="bloom-street-technical-guide" tabindex="-1">Bloom Street technical guide</h1>
+<p>This guide explains the whole frontend for someone new to the project. Each section starts with the idea, then says what this shop does with that idea.</p>
+<p>Bloom Street is a florist in Bengaluru. The site lets a visitor browse bouquets, bunches, plants, and hampers, book a function decoration package, save a wishlist, apply a coupon, and check out in Indian rupees. Nothing is charged. The React app calls the Express API in flower-shop-backend. MongoDB keeps the catalogue and the orders. The current guide is docs/FRONTEND.md, with a shorter walk-through in docs/SIMPLE.md. This HTML page still has older sentences further down.</p>
+<h2 id="how-to-read-this" tabindex="-1">How to read this</h2>
+<p>Read sections 1 to 4 once. They are the ideas the rest of the guide uses. Then use the contents to jump to a page or a file.</p>
+<ol>
+<li><a href="#1-ideas-the-app-is-built-on">Ideas the app is built on</a></li>
+<li><a href="#2-how-a-visit-starts">How a visit starts</a></li>
+<li><a href="#3-where-every-file-lives">Where every file lives</a></li>
+<li><a href="#4-routes">Routes</a></li>
+<li><a href="#5-every-page">Every page</a></li>
+<li><a href="#6-the-frame-around-every-page">The frame around every page</a></li>
+<li><a href="#7-components">Components</a></li>
+<li><a href="#8-domain-code">Domain code</a></li>
+<li><a href="#9-hooks-and-short-lived-screen-state">Hooks and short-lived screen state</a></li>
+<li><a href="#10-words-and-catalog-data">Words and catalog data</a></li>
+<li><a href="#11-how-the-shop-looks">How the shop looks</a></li>
+<li><a href="#12-files-outside-src">Files outside <code>src</code></a></li>
+<li><a href="#13-three-walks-through-the-shop">Three walks through the shop</a></li>
+<li><a href="#14-what-stays-inside-the-browser">What stays inside the browser</a></li>
+</ol>
+<p>Run the shop with Node.js 20 or newer:</p>
+<pre class='hljs'><code><div>npm install
+npm run dev
+</div></code></pre>
+<p>Open the address Vite prints, usually <code>http://127.0.0.1:5173</code>.</p>
+<p>Demo customer: <code>guest@bloomstreet.test</code> / <code>bloom</code>. Coupon: <code>BLOOM10</code>. Demo mobile on the seed orders: <code>9845012345</code>.</p>
+<hr>
+<h2 id="1.-ideas-the-app-is-built-on" tabindex="-1">1. Ideas the app is built on</h2>
+<h3 id="a-component-is-a-function-that-returns-a-piece-of-the-screen" tabindex="-1">A component is a function that returns a piece of the screen</h3>
+<p>React is a library for building a screen out of functions. A function that returns what should appear is called a <strong>component</strong>. <code>HomePage</code> is a component. <code>Header</code> is a component. <code>Price</code> is a component. Bigger components use smaller ones, the same way a page uses a heading, a form, and a list.</p>
+<p>This project writes components as functions in <code>.jsx</code> files. A few files export more than one component. <code>ReviewList.jsx</code> exports <code>ReviewList</code> and <code>ReviewForm</code>. <code>ProfileForm.jsx</code> exports <code>ProfileForm</code> and <code>PasswordForm</code>. <code>EmptyState.jsx</code> exports <code>EmptyState</code> and <code>Alert</code>.</p>
+<h3 id="jsx-is-html-written-in-javascript" tabindex="-1">JSX is HTML written in JavaScript</h3>
+<p>A file such as <code>HomePage.jsx</code> mixes JavaScript and tags:</p>
+<pre class='hljs'><code><div>&lt;h1 className=<span class="hljs-string">&quot;mt-3 font-serif text-5xl&quot;</span>&gt;{shop.<span class="hljs-property">hero</span>.<span class="hljs-property">title</span>}&lt;/h1&gt;
+</div></code></pre>
+<p>That is <strong>JSX</strong>. It looks like HTML. It is JavaScript that React turns into elements on the page. A few HTML names change: <code>class</code> becomes <code>className</code>, and <code>for</code> on a label becomes <code>htmlFor</code>. Curly braces <code>{}</code> drop a JavaScript value into the markup.</p>
+<p>You do not write <code>import React from 'react'</code> in these files. The build tool inserts the JSX helper. ESLint is told to allow that (<code>react/react-in-jsx-scope</code> is off in <code>eslint.config.js</code>).</p>
+<h3 id="one-html-file%2C-many-screens" tabindex="-1">One HTML file, many screens</h3>
+<p>A classic website has one HTML file per page. The browser throws the page away and downloads the next one.</p>
+<p>This shop is a <strong>single-page app</strong>. <code>index.html</code> is the only HTML document. It contains an empty <code>&lt;div id=&quot;root&quot;&gt;</code>. React fills that div. When you click Shop, React swaps the middle of the page. The header and footer stay mounted. The browser address bar still changes, so a link can be copied and the Back button works.</p>
+<p><code>react-router-dom</code> is the library that connects the address bar to a page component. It is a map of URLs. It does not call a server.</p>
+<h3 id="the-url-has-three-useful-parts" tabindex="-1">The URL has three useful parts</h3>
+<p>Take <code>http://127.0.0.1:5173/shop/monsoon-rose-bouquet?sort=price-asc</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Example</th>
+<th>What it means here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Path</td>
+<td><code>/shop/monsoon-rose-bouquet</code></td>
+<td>Which screen</td>
+</tr>
+<tr>
+<td>Param</td>
+<td><code>:slug</code> = <code>monsoon-rose-bouquet</code></td>
+<td>A named piece of the path. The product page reads it with <code>useParams()</code></td>
+</tr>
+<tr>
+<td>Query string</td>
+<td><code>?sort=price-asc</code></td>
+<td>Extra choices after <code>?</code>. The shop page reads them with <code>useSearchParams()</code></td>
+</tr>
+</tbody>
+</table>
+<p>A param is part of the identity of the page. A query string is a setting on that page. Filters on <code>/shop</code> live in the query string, so a filtered list can be bookmarked. Account tabs live in <code>?tab=</code>. A guest order is opened with <code>?phone=</code> so the page can prove which mobile number placed it.</p>
+<h3 id="state-is-what-can-change-while-the-page-is-open" tabindex="-1">State is what can change while the page is open</h3>
+<p><strong>Props</strong> are values a parent passes in, such as <code>&lt;Price pricePaise={129900} /&gt;</code>. The child reads them. It does not own them.</p>
+<p><strong>State</strong> is memory a component owns. <code>useState</code> creates one value and a function that replaces it. Changing it makes React draw the component again. The quantity box on a product page is state. Typing in it does not write to disk.</p>
+<p><strong>Effects</strong> are <code>useEffect</code>. They run after the draw, for work that reaches outside the component: set the document title, listen for an event, stop listening when the component goes away.</p>
+<p>React 19 runs the app in <strong>Strict Mode</strong> during <code>npm run dev</code> (<code>src/main.jsx</code> wraps <code>&lt;App /&gt;</code> in <code>&lt;StrictMode&gt;</code>). In development, React mounts some components twice to reveal unsafe effects. The production build from <code>npm run build</code> does not do that.</p>
+<h3 id="the-browser-can-remember-after-a-refresh" tabindex="-1">The browser can remember after a refresh</h3>
+<p><code>localStorage</code> is a small store the browser keeps for this site. It survives a refresh and a closed tab. It is per browser, on this computer. Another browser, or another person, has a separate store.</p>
+<p>This shop keeps one JSON object under the key <code>bloom.shop.v1</code>. <code>src/domain/storage.js</code> is the only file that writes it. After each save it fires a <code>bloom-shop</code> event on <code>window</code>. Any component that called <code>useLive</code> hears that event and reads the store again. That is why the basket count in the header updates when a product page adds an item. They do not share a React variable. They share the store and the event.</p>
+<p>The basket drawer and the small confirmation messages are <strong>not</strong> in <code>localStorage</code>. They live in ordinary variables in <code>src/ui/screen.js</code>. A refresh closes the drawer and clears the messages. The basket lines remain.</p>
+<h3 id="money-is-an-integer-number-of-paise" tabindex="-1">Money is an integer number of paise</h3>
+<p>A rupee has 100 paise. This shop stores every amount as a whole number of paise so totals do not depend on binary fractions.</p>
+<p>₹1,299.00 is <code>129900</code>. ₹49.00 is <code>4900</code>. ₹0.00 is <code>0</code>.</p>
+<p><code>formatINR</code> in <code>src/domain/money.js</code> divides by 100 and formats with <code>Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' })</code>. A whole-rupee amount prints without paise (<code>₹1,299</code>). An amount with paise prints two decimals (<code>₹44.95</code>).</p>
+<p><code>quoteOrder</code> in <code>src/domain/pricing.js</code> is the only function that turns a basket plus a PIN code into a final total. Screens print that result. They do not add the lines up themselves.</p>
+<h3 id="a-form-checks-the-fields%2C-then-saves" tabindex="-1">A form checks the fields, then saves</h3>
+<p>Every form follows the same shape:</p>
+<ol>
+<li>The person submits.</li>
+<li>A function in <code>src/domain/validators.js</code> returns <code>{ ok, errors }</code>.</li>
+<li>If <code>ok</code> is false, the page stores <code>errors</code> and <code>Field</code> prints the message under the input.</li>
+<li>If <code>ok</code> is true, the page calls a function in <code>storage.js</code>.</li>
+<li>That function throws an <code>Error</code> when the save itself is refused (wrong password, unknown coupon, not enough stock). The page shows <code>error.message</code>.</li>
+</ol>
+<p><code>fail(message, fields)</code> in <code>storage.js</code> builds that error. When <code>fields</code> is passed, <code>error.details.fields</code> carries per-input messages, and the page merges them into the field errors.</p>
+<p>Inputs use <code>noValidate</code> on the <code>&lt;form&gt;</code>, so the browser’s own popup is off and these messages are the ones the person sees.</p>
+<h3 id="what-%E2%80%9Clazy%E2%80%9D-used-to-mean%2C-and-what-the-code-does-now" tabindex="-1">What “lazy” used to mean, and what the code does now</h3>
+<p><code>React.lazy</code> delays downloading a page file until the person opens that URL. The app used to wrap every page that way. A <code>&lt;Suspense&gt;</code> box in the layout showed “Loading the page…” while the file arrived.</p>
+<p>The pages are ordinary imports now, written at the top of <code>src/App.jsx</code> the same way <code>Layout</code> is. The browser receives the page code with the rest of the app. There is no loading line between routes.</p>
+<hr>
+<h2 id="2.-how-a-visit-starts" tabindex="-1">2. How a visit starts</h2>
+<p>The chain is short.</p>
+<ol>
+<li>The browser loads <code>index.html</code>.</li>
+<li>That file loads <code>/src/main.jsx</code> as a module.</li>
+<li><code>main.jsx</code> loads fonts, icons, and styles, finds <code>&lt;div id=&quot;root&quot;&gt;</code>, and tells React to draw <code>&lt;App /&gt;</code>.</li>
+<li><code>App</code> reads the URL and picks a page.</li>
+<li><code>Layout</code> draws the header, that page, the footer, the basket drawer, and any toast.</li>
+</ol>
+<h3 id="index.html" tabindex="-1"><code>index.html</code></h3>
+<p>The document language is English. The icon is <code>/favicon.svg</code>. The viewport tag lets phones size the page to the screen. The description meta text is the sentence search engines can show: Bloom Street is a florist in Bengaluru. The title starts as <code>Bloom Street</code>. Each page replaces it through <code>useTitle</code>.</p>
+<p>The body is only <code>&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;</code> and the script tag. There is no shop markup in the HTML file.</p>
+<h3 id="src%2Fmain.jsx" tabindex="-1"><code>src/main.jsx</code></h3>
+<p>This file runs once.</p>
+<p>It imports four weights of Fraunces (500, 600, 700, and 600 italic) and three weights of Source Sans 3 (400, 600, 700), all Latin, from <code>@fontsource</code>. Those packages ship the font files, so the page does not call Google Fonts.</p>
+<p>It imports Bootstrap Icons (<code>bootstrap-icons/font/bootstrap-icons.css</code>). The heart and the bag in the header are <code>&lt;i className=&quot;bi bi-heart&quot;&gt;</code> and <code>bi-bag</code>. Stars use <code>bi-star</code>, <code>bi-star-half</code>, and <code>bi-star-fill</code>.</p>
+<p>It imports three style files, in this order:</p>
+<ul>
+<li><code>src/index.css</code> — Tailwind and the shop’s own classes</li>
+<li><code>src/styles/bootstrap.scss</code> — a small slice of Bootstrap</li>
+<li><code>src/styles/bootstrap-theme.css</code> — shop colors for those Bootstrap widgets</li>
+</ul>
+<p><code>createRoot(document.getElementById('root')).render(...)</code> attaches React to the div. <code>&lt;StrictMode&gt;</code> wraps <code>&lt;App /&gt;</code>.</p>
+<h3 id="src%2Fapp.jsx" tabindex="-1"><code>src/App.jsx</code></h3>
+<p><code>App</code> is the default export. It renders one <code>BrowserRouter</code>. Inside it, <code>Routes</code> looks at the path and chooses the first matching <code>Route</code>.</p>
+<p>Every real screen is a child of a parent route whose only job is to render <code>Layout</code>. <code>Layout</code> renders an <code>&lt;Outlet /&gt;</code>. The outlet is the hole where the matched child appears. That is why the header and footer exist on the home page and on a missing page alike.</p>
+<p>The parent path is the site root. Child paths are written without a leading slash (<code>shop</code>, <code>cart</code>, <code>account/orders/:orderId</code>). <code>index</code> means the parent path itself, <code>/</code>. <code>path=&quot;*&quot;</code> matches anything still unmatched and renders <code>NotFoundPage</code>.</p>
+<p>Both <code>/orders/:orderId</code> and <code>/account/orders/:orderId</code> render <code>OrderDetailPage</code>. One component, two URLs. The account link keeps the person in the account area of the address bar. The guest link is the shorter <code>/orders/...</code> URL.</p>
+<hr>
+<h2 id="3.-where-every-file-lives" tabindex="-1">3. Where every file lives</h2>
+<p><code>node_modules/</code> is created by <code>npm install</code>. <code>dist/</code> is created by <code>npm run build</code>. Neither is hand-written. Edit the files below.</p>
+<h3 id="the-entry" tabindex="-1">The entry</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.html</code></td>
+<td>The only HTML document. Holds <code>#root</code>.</td>
+</tr>
+<tr>
+<td><code>src/main.jsx</code></td>
+<td>Starts React, loads fonts and styles.</td>
+</tr>
+<tr>
+<td><code>src/App.jsx</code></td>
+<td>Imports every page and declares every route.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="src%2Fpages%2F-%E2%80%94-one-screen-per-route" tabindex="-1"><code>src/pages/</code> — one screen per route</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HomePage.jsx</code></td>
+<td><code>/</code></td>
+</tr>
+<tr>
+<td><code>ShopPage.jsx</code></td>
+<td><code>/shop</code></td>
+</tr>
+<tr>
+<td><code>ProductPage.jsx</code></td>
+<td><code>/shop/:slug</code></td>
+</tr>
+<tr>
+<td><code>OccasionsPage.jsx</code></td>
+<td><code>/occasions</code></td>
+</tr>
+<tr>
+<td><code>DecorationsPage.jsx</code></td>
+<td><code>/decorations</code></td>
+</tr>
+<tr>
+<td><code>DecorationDetailPage.jsx</code></td>
+<td><code>/decorations/:slug</code></td>
+</tr>
+<tr>
+<td><code>CartPage.jsx</code></td>
+<td><code>/cart</code></td>
+</tr>
+<tr>
+<td><code>CheckoutPage.jsx</code></td>
+<td><code>/checkout</code></td>
+</tr>
+<tr>
+<td><code>OrderDetailPage.jsx</code></td>
+<td><code>/orders/:orderId</code> and <code>/account/orders/:orderId</code></td>
+</tr>
+<tr>
+<td><code>LoginPage.jsx</code></td>
+<td><code>/login</code></td>
+</tr>
+<tr>
+<td><code>RegisterPage.jsx</code></td>
+<td><code>/register</code></td>
+</tr>
+<tr>
+<td><code>AccountPage.jsx</code></td>
+<td><code>/account</code></td>
+</tr>
+<tr>
+<td><code>AboutPage.jsx</code></td>
+<td><code>/about</code></td>
+</tr>
+<tr>
+<td><code>ContactPage.jsx</code></td>
+<td><code>/contact</code></td>
+</tr>
+<tr>
+<td><code>NotFoundPage.jsx</code></td>
+<td>any other path</td>
+</tr>
+</tbody>
+</table>
+<h3 id="src%2Fcomponents%2F-%E2%80%94-pieces-a-page-or-the-frame-reuses" tabindex="-1"><code>src/components/</code> — pieces a page or the frame reuses</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Exports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>layout/Layout.jsx</code></td>
+<td><code>Layout</code>, and the private <code>Notices</code> toast stack</td>
+</tr>
+<tr>
+<td><code>layout/Header.jsx</code></td>
+<td><code>Header</code></td>
+</tr>
+<tr>
+<td><code>layout/Footer.jsx</code></td>
+<td><code>Footer</code></td>
+</tr>
+<tr>
+<td><code>layout/MiniCart.jsx</code></td>
+<td><code>MiniCart</code></td>
+</tr>
+<tr>
+<td><code>layout/SearchSuggest.jsx</code></td>
+<td><code>SearchSuggest</code></td>
+</tr>
+<tr>
+<td><code>account/OrderTable.jsx</code></td>
+<td><code>OrderTable</code>, <code>statusLabel</code></td>
+</tr>
+<tr>
+<td><code>account/ProfileForm.jsx</code></td>
+<td><code>ProfileForm</code>, <code>PasswordForm</code></td>
+</tr>
+<tr>
+<td><code>account/StatusTimeline.jsx</code></td>
+<td><code>StatusTimeline</code></td>
+</tr>
+<tr>
+<td><code>cart/CartLine.jsx</code></td>
+<td><code>CartLine</code></td>
+</tr>
+<tr>
+<td><code>cart/CartSummary.jsx</code></td>
+<td><code>CartSummary</code></td>
+</tr>
+<tr>
+<td><code>cart/CouponForm.jsx</code></td>
+<td><code>CouponForm</code></td>
+</tr>
+<tr>
+<td><code>catalog/Arrangement.jsx</code></td>
+<td><code>Arrangement</code></td>
+</tr>
+<tr>
+<td><code>catalog/Filters.jsx</code></td>
+<td><code>Filters</code></td>
+</tr>
+<tr>
+<td><code>catalog/ProductCard.jsx</code></td>
+<td><code>ProductCard</code></td>
+</tr>
+<tr>
+<td><code>catalog/ProductGrid.jsx</code></td>
+<td><code>ProductGrid</code></td>
+</tr>
+<tr>
+<td><code>catalog/Rating.jsx</code></td>
+<td><code>Rating</code></td>
+</tr>
+<tr>
+<td><code>catalog/ReviewList.jsx</code></td>
+<td><code>ReviewList</code>, <code>ReviewForm</code></td>
+</tr>
+<tr>
+<td><code>checkout/AddressForm.jsx</code></td>
+<td><code>AddressForm</code>, <code>emptyAddress</code></td>
+</tr>
+<tr>
+<td><code>checkout/AddressList.jsx</code></td>
+<td><code>AddressList</code></td>
+</tr>
+<tr>
+<td><code>checkout/PaymentOptions.jsx</code></td>
+<td><code>PaymentOptions</code></td>
+</tr>
+<tr>
+<td><code>checkout/ShippingOptions.jsx</code></td>
+<td><code>ShippingOptions</code></td>
+</tr>
+<tr>
+<td><code>common/EmptyState.jsx</code></td>
+<td><code>EmptyState</code>, <code>Alert</code></td>
+</tr>
+<tr>
+<td><code>common/Field.jsx</code></td>
+<td><code>Field</code></td>
+</tr>
+<tr>
+<td><code>common/Price.jsx</code></td>
+<td><code>Price</code></td>
+</tr>
+<tr>
+<td><code>common/RequireAuth.jsx</code></td>
+<td><code>RequireAuth</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="src%2Fdomain%2F-%E2%80%94-rules-shared-by-the-pages" tabindex="-1"><code>src/domain/</code> — rules shared by the pages</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>money.js</code></td>
+<td>Format paise as rupees, format a date</td>
+</tr>
+<tr>
+<td><code>pricing.js</code></td>
+<td>Coupon, GST, delivery, the quote</td>
+</tr>
+<tr>
+<td><code>catalog.js</code></td>
+<td>Read and filter the product list</td>
+</tr>
+<tr>
+<td><code>query.js</code></td>
+<td>Shop filters to and from the query string</td>
+</tr>
+<tr>
+<td><code>validators.js</code></td>
+<td>Clean and check every form</td>
+</tr>
+<tr>
+<td><code>states.js</code></td>
+<td>State and union-territory names</td>
+</tr>
+<tr>
+<td><code>storage.js</code></td>
+<td>Read and write <code>localStorage</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="src%2Fdata%2F-and-src%2Fcontent%2F-%E2%80%94-facts-that-do-not-change-at-runtime" tabindex="-1"><code>src/data/</code> and <code>src/content/</code> — facts that do not change at runtime</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>content/shop.js</code></td>
+<td>Shop name, hero, address, hours, story, FAQ, quotes</td>
+</tr>
+<tr>
+<td><code>data/categories.js</code></td>
+<td>Flower categories, occasions, decoration categories</td>
+</tr>
+<tr>
+<td><code>data/products.js</code></td>
+<td>16 flowers and 6 decoration packages</td>
+</tr>
+<tr>
+<td><code>data/reviews.js</code></td>
+<td>8 seed reviews</td>
+</tr>
+<tr>
+<td><code>data/demo.js</code></td>
+<td>Coupon, demo customer, demo address, two demo orders</td>
+</tr>
+</tbody>
+</table>
+<h3 id="src%2Fhooks%2F%2C-src%2Fui%2F%2C-styles" tabindex="-1"><code>src/hooks/</code>, <code>src/ui/</code>, styles</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hooks/useLive.js</code></td>
+<td>Re-read a value when <code>bloom-shop</code> fires</td>
+</tr>
+<tr>
+<td><code>hooks/useTitle.js</code></td>
+<td>Set <code>document.title</code></td>
+</tr>
+<tr>
+<td><code>ui/screen.js</code></td>
+<td>Basket drawer open/closed, toast list</td>
+</tr>
+<tr>
+<td><code>index.css</code></td>
+<td>Tailwind theme and shop classes</td>
+</tr>
+<tr>
+<td><code>styles/bootstrap.scss</code></td>
+<td>Which Bootstrap pieces are included</td>
+</tr>
+<tr>
+<td><code>styles/bootstrap-theme.css</code></td>
+<td>Colors for those pieces</td>
+</tr>
+</tbody>
+</table>
+<h3 id="project-files-next-to-src%2F" tabindex="-1">Project files next to <code>src/</code></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>package.json</code></td>
+<td>Name, scripts, libraries</td>
+</tr>
+<tr>
+<td><code>package-lock.json</code></td>
+<td>Exact versions <code>npm install</code> uses</td>
+</tr>
+<tr>
+<td><code>vite.config.js</code></td>
+<td>Vite, React, and Tailwind plugins</td>
+</tr>
+<tr>
+<td><code>eslint.config.js</code></td>
+<td>Lint rules</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>Short start guide</td>
+</tr>
+<tr>
+<td><code>docs/TECHNICAL.md</code></td>
+<td>This guide</td>
+</tr>
+<tr>
+<td><code>public/favicon.svg</code></td>
+<td>Tab icon, copied into the build as-is</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="4.-routes" tabindex="-1">4. Routes</h2>
+<p><code>App.jsx</code> declares these paths. All of them sit inside <code>Layout</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Page</th>
+<th>What the address is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td><code>HomePage</code></td>
+<td>Landing</td>
+</tr>
+<tr>
+<td><code>/shop</code></td>
+<td><code>ShopPage</code></td>
+<td>Flower catalog. Filters are the query string</td>
+</tr>
+<tr>
+<td><code>/shop/:slug</code></td>
+<td><code>ProductPage</code></td>
+<td>One bouquet, bunch, plant, or hamper</td>
+</tr>
+<tr>
+<td><code>/occasions</code></td>
+<td><code>OccasionsPage</code></td>
+<td>Reasons to send flowers</td>
+</tr>
+<tr>
+<td><code>/decorations</code></td>
+<td><code>DecorationsPage</code></td>
+<td>Function packages. Optional <code>?category=</code></td>
+</tr>
+<tr>
+<td><code>/decorations/:slug</code></td>
+<td><code>DecorationDetailPage</code></td>
+<td>One package, a date, and an enquiry</td>
+</tr>
+<tr>
+<td><code>/cart</code></td>
+<td><code>CartPage</code></td>
+<td>Basket and coupon</td>
+</tr>
+<tr>
+<td><code>/checkout</code></td>
+<td><code>CheckoutPage</code></td>
+<td>Address, delivery, payment choice</td>
+</tr>
+<tr>
+<td><code>/orders/:orderId</code></td>
+<td><code>OrderDetailPage</code></td>
+<td>Confirmation, status, guest lookup</td>
+</tr>
+<tr>
+<td><code>/login</code></td>
+<td><code>LoginPage</code></td>
+<td>Sign in</td>
+</tr>
+<tr>
+<td><code>/register</code></td>
+<td><code>RegisterPage</code></td>
+<td>Create an account in this browser</td>
+</tr>
+<tr>
+<td><code>/account</code></td>
+<td><code>AccountPage</code></td>
+<td>Profile, addresses, wishlist, orders</td>
+</tr>
+<tr>
+<td><code>/account/orders/:orderId</code></td>
+<td><code>OrderDetailPage</code></td>
+<td>The same order screen, opened from the account</td>
+</tr>
+<tr>
+<td><code>/about</code></td>
+<td><code>AboutPage</code></td>
+<td>Story and questions</td>
+</tr>
+<tr>
+<td><code>/contact</code></td>
+<td><code>ContactPage</code></td>
+<td>Visit details, a message, guest lookup</td>
+</tr>
+<tr>
+<td>anything else</td>
+<td><code>NotFoundPage</code></td>
+<td>Unknown path</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shop-query-keys" tabindex="-1">Shop query keys</h3>
+<p><code>src/domain/query.js</code> is the translator.</p>
+<p><code>catalogQueryFromParams</code> reads:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+<th>When it is omitted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>q</code></td>
+<td>Search text</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>Flower category slug</td>
+<td>empty, meaning all categories</td>
+</tr>
+<tr>
+<td><code>occasion</code></td>
+<td>Occasion slug</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><code>minPrice</code></td>
+<td>Minimum price in rupees</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><code>maxPrice</code></td>
+<td>Maximum price in rupees</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><code>rating</code></td>
+<td>Minimum star rating</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><code>sort</code></td>
+<td>Sort key</td>
+<td><code>featured</code></td>
+</tr>
+<tr>
+<td><code>page</code></td>
+<td>Page number</td>
+<td><code>1</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>toCatalogParams</code> writes the same keys back and drops empties. It also drops <code>sort=featured</code> and <code>page=1</code>, so the default shop URL stays <code>/shop</code> with nothing after it.</p>
+<p>Prices in the query string are rupees, not paise. <code>catalog.js</code> multiplies <code>minPrice</code> and <code>maxPrice</code> by 100 before comparing with <code>pricePaise</code>.</p>
+<h3 id="other-query-keys" tabindex="-1">Other query keys</h3>
+<table>
+<thead>
+<tr>
+<th>URL</th>
+<th>Key</th>
+<th>Read by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/decorations?category=wedding</code></td>
+<td><code>category</code></td>
+<td><code>DecorationsPage</code></td>
+</tr>
+<tr>
+<td><code>/account?tab=orders</code></td>
+<td><code>tab</code></td>
+<td><code>AccountPage</code>. Missing or unknown tab means Profile</td>
+</tr>
+<tr>
+<td><code>/orders/BS-10421?phone=9845012345</code></td>
+<td><code>phone</code></td>
+<td><code>OrderDetailPage</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-you-can-pass-through-navigation-state" tabindex="-1">What you can pass through navigation state</h3>
+<p>React Router can attach a <code>state</code> object to a navigation. It is not part of the URL. A refresh drops it.</p>
+<p><code>RequireAuth</code> and the product Save button send the person to <code>/login</code> with <code>state.from</code> set to the page they wanted. <code>LoginPage</code> reads <code>location.state.from</code> and returns there after a successful sign-in. A direct visit to <code>/login</code> has no <code>from</code>, so it goes to <code>/account</code>.</p>
+<hr>
+<h2 id="5.-every-page" tabindex="-1">5. Every page</h2>
+<p>Every page calls <code>useTitle</code>. The document title becomes <code>That title · Bloom Street</code>, or just <code>Bloom Street</code> when the home page passes an empty string.</p>
+<h3 id="home-%E2%80%94-homepage.jsx-%E2%80%94-%2F" tabindex="-1">Home — <code>HomePage.jsx</code> — <code>/</code></h3>
+<p><strong>The idea.</strong> A landing page introduces the shop and offers a few ways in. It is a curated sample of the catalog, not the whole catalog.</p>
+<p><strong>What this page does.</strong> It reads <code>shop</code> from <code>src/content/shop.js</code> and several lists from <code>catalog.js</code>.</p>
+<ul>
+<li>The hero shows <code>shop.hero.kicker</code>, <code>title</code>, and <code>lede</code>, plus two links: Shop flowers (<code>/shop</code>) and Function decoration (<code>/decorations</code>). Beside the words is the arrangement whose slug is <code>shop.hero.featuredSlug</code>, which is <code>monsoon-rose-bouquet</code>. The picture links to <code>/shop/monsoon-rose-bouquet</code>.</li>
+<li>A sideways strip lists flower categories from <code>productCounts()</code>, each linking to <code>/shop?category=</code> that slug, with the number of arrangements.</li>
+<li>“On the bench” is <code>featuredProducts('flower')</code>: Monsoon Rose Bouquet, White Lily Hand-tie, Peace Lily, Rose and Chocolate Hamper, Wedding Aisle Posy.</li>
+<li>“Shop by occasion” is <code>occasionCounts()</code>, the same six occasions as the occasions page, each linking to <code>/shop?occasion=</code>.</li>
+<li>“For a function” is the first three <code>featuredProducts('decoration')</code>: Wedding Mandap and Aisle, Engagement Entrance, Reception Entrance Arch.</li>
+<li>A Bootstrap carousel rotates <code>shop.quotes</code> every 7 seconds. Dots show when there is more than one quote. There are three.</li>
+<li>“Often asked for” is the first four <code>bestsellerProducts()</code>: Monsoon Rose Bouquet, Birthday Garden Bunch, Marigold Toran Bunch, Rose and Chocolate Hamper.</li>
+<li>“Notes from the bench” is a newsletter form. <code>validateNewsletter</code> requires an email shape. <code>saveNewsletter</code> stores the address in <code>localStorage</code> and returns “You are on the list. We will write when the bench has something new.” The same address is stored once.</li>
+</ul>
+<h3 id="shop-%E2%80%94-shoppage.jsx-%E2%80%94-%2Fshop" tabindex="-1">Shop — <code>ShopPage.jsx</code> — <code>/shop</code></h3>
+<p><strong>The idea.</strong> A catalog page shows many products, lets the person narrow them, and remembers the narrowing in the URL so the list can be shared.</p>
+<p><strong>What this page does.</strong></p>
+<p><code>useSearchParams</code> is the query string. <code>catalogQueryFromParams</code> turns it into an object. <code>listProducts(query)</code> returns flowers only (the default kind), filtered, sorted, and sliced into pages of 8.</p>
+<p>The heading is the category name, or the occasion name, or “All flowers”. Under it, the page prints the total count. A category also prints its blurb.</p>
+<p><code>update(partial, resetPage)</code> merges the change into the query and writes it back with <code>toCatalogParams</code>. The router is told <code>replace: true</code>, so flipping a filter does not stack a new history entry for every keystroke. Changing a filter resets <code>page</code> to 1. Clicking a page number passes <code>resetPage = false</code> so the filter stays and only <code>page</code> changes.</p>
+<p>The left column on a wide screen is <code>Filters</code>. The right column is <code>ProductGrid</code>, or <code>EmptyState</code> (“Nothing matches”) with a button that calls <code>setParams({})</code> and returns to <code>/shop</code>. Page buttons render when there is more than one page. The current page has <code>aria-current=&quot;page&quot;</code>.</p>
+<p>A line at the bottom links to <code>/decorations</code>.</p>
+<h3 id="product-%E2%80%94-productpage.jsx-%E2%80%94-%2Fshop%2F%3Aslug" tabindex="-1">Product — <code>ProductPage.jsx</code> — <code>/shop/:slug</code></h3>
+<p><strong>The idea.</strong> A detail page is one sellable thing: picture, price, what is included, a way to buy, and what other people said.</p>
+<p><strong>What this page does.</strong></p>
+<p><code>useParams()</code> reads <code>slug</code>. <code>getProduct(slug)</code> looks it up. The title becomes the product name, or “Arrangement” when nothing matches.</p>
+<p>If the slug is missing, or the product is a decoration package, the page shows “That arrangement is not in the shop” and a link to <code>/shop</code>. Decoration packages have their own URL. Opening <code>/shop/wedding-mandap</code> hits this message on purpose, because <code>kind</code> is <code>decoration</code>.</p>
+<p>For a flower, the page shows:</p>
+<ul>
+<li>Breadcrumb: Shop, then the category (<code>/shop?category=</code>).</li>
+<li><code>Arrangement</code>, the name, blurb, <code>Rating</code>, <code>Price</code>, description, the <code>includes</code> list, and the occasion names.</li>
+<li>A quantity input from 1 to <code>stock</code>. At stock 0 the input and the button are disabled and the button reads “Out of stock”.</li>
+<li>“Add to basket” calls <code>addCartItem(productId, quantity)</code>. On success it calls <code>pushToast</code> with “{name} added to your basket.” and <code>openDrawer()</code>. On failure (unknown product, or quantity above stock) it shows the error under the buttons.</li>
+<li>“Save” / “Saved” toggles the wishlist. <code>useLive(readWishlist)</code> decides the label. With nobody signed in, the click goes to <code>/login</code> and carries <code>state.from</code> set to <code>product.href</code>, so sign-in returns to this product. <code>addWishlist</code> and <code>removeWishlist</code> throw if the session disappeared.</li>
+<li>“Notes” is <code>reviewsFor(productId)</code>, which mixes seed reviews and reviews saved in this browser. A signed-in person gets <code>ReviewForm</code>. Anyone else gets a sign-in link. After a successful note, <code>reviewTick</code> increments so the list is read again. The stars printed from <code>product.rating</code> and <code>product.reviewCount</code> stay at the catalog numbers. A new note appears in the list and does not change those two fields.</li>
+<li>“You may also like” is <code>relatedProducts(product)</code>, up to four flowers that share the category or an occasion.</li>
+</ul>
+<p>Quantity is local state. It starts at 1 each visit. It is not the basket quantity.</p>
+<h3 id="occasions-%E2%80%94-occasionspage.jsx-%E2%80%94-%2Foccasions" tabindex="-1">Occasions — <code>OccasionsPage.jsx</code> — <code>/occasions</code></h3>
+<p><strong>The idea.</strong> An occasion is a reason, not a department with its own products. The reason filters the flower catalog.</p>
+<p><strong>What this page does.</strong> <code>occasionCounts()</code> returns the six occasions from <code>categories.js</code>, each with <code>productCount</code>: how many flowers list that occasion. Each card links to <code>/shop?occasion=</code> the slug and shows the blurb. The intro says function work lives on its own page. This page does not list decoration packages.</p>
+<p>The six occasions are Birthday, Anniversary, Wedding, Sympathy, Congratulations, and Just because.</p>
+<h3 id="decorations-%E2%80%94-decorationspage.jsx-%E2%80%94-%2Fdecorations" tabindex="-1">Decorations — <code>DecorationsPage.jsx</code> — <code>/decorations</code></h3>
+<p><strong>The idea.</strong> Function flowers are booked as a package with a starting price and a lead time. They are a second catalog, not a filter on the flower shop.</p>
+<p><strong>What this page does.</strong> It reads <code>?category</code>. Empty means all packages. The heading is the matching name from <code>decorationCategories</code>, or “Function decoration”.</p>
+<p><code>listProducts({ kind: 'decoration', category, pageSize: 12 })</code> returns the packages. There are six, so they fit on one page. This page does not render page buttons. Category chips call <code>setParams({ category: slug })</code> or <code>setParams({})</code> for All. The selected chip uses the solid <code>btn-ink</code> style.</p>
+<p>The intro explains that checkout does not charge anyone and that the shop confirms by phone. A line at the bottom links to <code>/shop</code>.</p>
+<p>Categories: Wedding, Engagement, Birthday function, Housewarming, Corporate.</p>
+<h3 id="decoration-detail-%E2%80%94-decorationdetailpage.jsx-%E2%80%94-%2Fdecorations%2F%3Aslug" tabindex="-1">Decoration detail — <code>DecorationDetailPage.jsx</code> — <code>/decorations/:slug</code></h3>
+<p><strong>The idea.</strong> Booking a package needs a date and a place, because the shop has to show up. A package that is close but wrong needs a free-text enquiry. Both can live on the same page.</p>
+<p><strong>What this page does.</strong></p>
+<p><code>getProduct(slug)</code> must return <code>kind === 'decoration'</code>. Anything else, including a flower slug, shows “That package is not listed” and a link to <code>/decorations</code>.</p>
+<p>The page shows the arrangement, rating, “Starting at”, the price, “Lead time {leadDays} days”, the description, and <code>includes</code>.</p>
+<p><code>minDate(leadDays)</code> is today plus the lead time, formatted <code>YYYY-MM-DD</code>. The date input’s <code>min</code> is that day. <code>validateEventBooking</code> checks it again: the venue must be non-empty, and the date must be at least <code>leadDays</code> ahead of local midnight. The note is optional.</p>
+<p>“Add to basket” calls <code>addCartItem(productId, 1, booking)</code>. A decoration line always has quantity 1. The event date, venue, and note are stored on the basket line. Success opens the drawer and shows a toast. A thrown error is shown as <code>errors.form</code>.</p>
+<p>Reviews render in a list. This page does not offer <code>ReviewForm</code>. Seed notes for Wedding Mandap and Birthday Stage still appear.</p>
+<p>“A different design” is a second form. <code>validateEnquiry</code> requires name, email, Indian mobile, a preferred date, and a message of at least 10 characters. It does not apply the package lead time. <code>saveEnquiry</code> appends the fields plus the package name to <code>enquiries</code> in <code>localStorage</code> and returns “Enquiry kept on this browser. Call the shop if the function is soon.”</p>
+<p>“Other packages” is <code>relatedProducts</code>, up to four other decoration packages that share a category or an occasion.</p>
+<h3 id="basket-%E2%80%94-cartpage.jsx-%E2%80%94-%2Fcart" tabindex="-1">Basket — <code>CartPage.jsx</code> — <code>/cart</code></h3>
+<p><strong>The idea.</strong> The basket is the list the person intends to buy, plus a price breakdown, before they give an address.</p>
+<p><strong>What this page does.</strong> <code>useLive(readCart)</code> is the priced basket. An empty basket renders <code>EmptyState</code> with links to <code>/shop</code> and <code>/decorations</code>.</p>
+<p>Each line is a <code>CartLine</code>. Flowers get minus and plus buttons that call <code>updateCartItem</code>. The minus button stops at 1. The plus button stops at <code>stock</code>. Decorations have no quantity control. Remove calls <code>removeCartItem</code>. “Clear basket” calls <code>clearCart</code>, which also drops the coupon.</p>
+<p><code>CouponForm</code> calls <code>applyCoupon</code> and <code>removeCoupon</code>. The only code that succeeds is <code>BLOOM10</code>. Any other code throws “That coupon is not valid. Try BLOOM10.”</p>
+<p><code>CartSummary</code> prints subtotal, discount, shipping, GST, and total. On this page the shipping figure is an estimate from <code>estimateShipping</code>, because there is no PIN code yet. The summary’s child is a link to <code>/checkout</code>.</p>
+<p>A thrown message from quantity, remove, or clear is printed above the list in the spine color.</p>
+<h3 id="checkout-%E2%80%94-checkoutpage.jsx-%E2%80%94-%2Fcheckout" tabindex="-1">Checkout — <code>CheckoutPage.jsx</code> — <code>/checkout</code></h3>
+<p><strong>The idea.</strong> Checkout collects who is buying, where it goes, how it travels, and how they would pay, then freezes those choices into an order. The basket is the input. The order is the output.</p>
+<p><strong>What this page does.</strong></p>
+<p>An empty basket renders <code>EmptyState</code> (“Nothing to check out”) and a link to <code>/shop</code>. The form is not shown.</p>
+<p>The intro says this is a demo and that card and UPI details stay on the page.</p>
+<p><strong>Contact.</strong> Name, email, and mobile. If someone is signed in, the fields start as <code>user.name</code>, <code>user.email</code>, and <code>user.phone</code>. If the signed-in user changes while the page is open (sign-in in another interaction that updates the store), the render compares <code>user.userId</code> with <code>seenUser</code> and copies the new profile in, reloads saved addresses, and selects the default address.</p>
+<p><strong>Address.</strong> A signed-in person with at least one address sees two radios: Saved address and New address. Saved mode uses <code>AddressList</code>. New mode uses <code>AddressForm</code>. Guests only see the new-address form. A signed-in person adding a new address gets “Save this address to my account”, checked by default.</p>
+<p>The active address is the selected saved address, or the form, depending on the mode. Its PIN code drives the quote.</p>
+<p><strong>Delivery.</strong> The page calls <code>quoteOrder</code> only when the basket has items and the PIN code matches a 6-digit pattern. Before that, <code>ShippingOptions</code> says “Enter a PIN code to see delivery options.” A quote error (for example PIN <code>999999</code> on a flower basket) renders <code>Alert</code> with the message. The chosen method is remembered in <code>chosenMethod</code>. If that method is not in the new list, the quote uses the first method in the list.</p>
+<p>When every line is a decoration, the section heading says “Contact address” and the only method is Event booking at ₹0. A flower in the basket uses the PIN rules in <code>pricing.js</code>.</p>
+<p><strong>Payment.</strong> <code>PaymentOptions</code> offers UPI, debit or credit card, and cash on delivery. The default is <code>cod</code>. The UPI id and the card number, expiry, and CVV live in component state inside <code>PaymentOptions</code>. <code>placeOrder</code> receives only <code>paymentMethod</code> (<code>upi</code>, <code>card</code>, or <code>cod</code>). The typed card and UPI values are dropped when the person leaves the page.</p>
+<p><strong>Submit.</strong> <code>validateCheckout</code> checks contact, the address (or that a saved id was chosen), a shipping method id, and a known payment method. Then the page refuses to continue when the quote has an error. <code>placeOrder</code> writes the order, empties the basket, and optionally saves the new address. The page navigates to <code>/orders/{orderId}</code> for a signed-in person, and to <code>/orders/{orderId}?phone={mobile}</code> for a guest. The phone is required later so a guest can open the order.</p>
+<p>The button says “Placing order…” while <code>submitting</code> is true and is disabled when there is no quote. Errors from <code>placeOrder</code> (empty basket, not enough stock, bad PIN) show above the button. Field errors from <code>err.details.fields</code> merge into the form.</p>
+<p>The summary on the right uses the quote when the PIN is ready, and the cart estimate otherwise. The note under shipping is the chosen method’s label once quoted.</p>
+<h3 id="order-%E2%80%94-orderdetailpage.jsx-%E2%80%94-%2Forders%2F%3Aorderid-and-%2Faccount%2Forders%2F%3Aorderid" tabindex="-1">Order — <code>OrderDetailPage.jsx</code> — <code>/orders/:orderId</code> and <code>/account/orders/:orderId</code></h3>
+<p><strong>The idea.</strong> An order confirmation is a receipt plus a status. A guest who lost the tab needs a second way to open the same receipt: order id plus the mobile number from checkout.</p>
+<p><strong>What this page does.</strong></p>
+<p>It reads <code>orderId</code> from the path and <code>phone</code> from the query string. <code>getOrder(orderId, phone)</code> returns the order when the signed-in user owns it, or when <code>phone</code> matches the order’s mobile. Otherwise it throws “We could not find that order.”</p>
+<p>When the order is found:</p>
+<ul>
+<li>The kicker is the id, such as <code>Order BS-10421</code>. The heading is the status label (<code>Placed</code>, <code>Packed</code>, <code>Shipped</code>, <code>Out for delivery</code>, <code>Delivered</code>, <code>Cancelled</code>).</li>
+<li><code>StatusTimeline</code> shows the steps. A cancelled order lists the timeline entries in spine-colored boxes. Any other status shows five steps: Placed, Packed, Shipped, Out for delivery, Delivered. Steps up to the current one are highlighted. A step with a timestamp prints the date. A future step says “Waiting”.</li>
+<li>“Cancel order” is shown only when <code>status === 'placed'</code>. It opens a Bootstrap modal. Confirm calls <code>cancelOrder</code>. The status becomes <code>cancelled</code> and a timeline entry “Cancelled” is added. <code>version</code> increments so the page reads the order again. Cancelling a packed, shipped, or already cancelled order throws “This order can no longer be cancelled.”</li>
+<li>The item list links each line to <code>/shop/{slug}</code> or <code>/decorations/{slug}</code>. Decoration lines show the event date and venue. The line total is <code>formatINR(lineTotalPaise)</code>.</li>
+<li>The aside shows the shipping address, <code>formatPhone</code> on the mobile, the delivery label and ETA, the payment label, the GST label, the total, and the coupon code when one was used.</li>
+<li>“Continue shopping” goes to <code>/shop</code>.</li>
+</ul>
+<p>When the order is missing, the page shows “Find an order” and the error message. The form asks for order id and mobile. <code>validateTrack</code> requires both, and the mobile must be an Indian mobile. <code>findGuestOrder</code> matches id and normalized phone, then navigates to <code>/orders/{id}?phone=</code>. The demo orders match mobile <code>9845012345</code>.</p>
+<p><code>version</code> is read with <code>void version</code> so the cancel refresh is part of the render. The lookup form’s initial order id and phone come from the URL.</p>
+<h3 id="sign-in-%E2%80%94-loginpage.jsx-%E2%80%94-%2Flogin" tabindex="-1">Sign in — <code>LoginPage.jsx</code> — <code>/login</code></h3>
+<p><strong>The idea.</strong> Sign-in proves which stored customer is using this browser. Here the proof is an email and a password kept in <code>localStorage</code>, compared in the page’s own code.</p>
+<p><strong>What this page does.</strong> The page prints the demo customer <code>guest@bloomstreet.test</code> / <code>bloom</code>. <code>validateLogin</code> requires an email shape and a non-empty password. <code>login</code> finds the user by email, compares the password as plain text, sets <code>sessionUserId</code>, and fires <code>bloom-shop</code>. A mismatch throws “Email or password does not match.” Success navigates to <code>location.state.from</code> when that was set, otherwise to <code>/account</code>. A link under the form goes to <code>/register</code>.</p>
+<p>The button reads “Signing in…” while the request flag is set. The work is synchronous. The flag still covers the click so the label can change if the call ever waits.</p>
+<h3 id="create-account-%E2%80%94-registerpage.jsx-%E2%80%94-%2Fregister" tabindex="-1">Create account — <code>RegisterPage.jsx</code> — <code>/register</code></h3>
+<p><strong>The idea.</strong> Registration adds a customer to the same store sign-in reads, and signs them in immediately.</p>
+<p><strong>What this page does.</strong> Fields are name, email, mobile, and password. <code>validateRegister</code> uses the contact checks plus a password of at least 8 characters. <code>registerAccount</code> refuses a duplicate email with “An account with that email already exists.” and a field message “Try signing in instead.” The new user id looks like <code>usr_</code> plus eight characters from <code>crypto.randomUUID()</code>. The phone is stored normalized. An empty wishlist is created for that user. <code>sessionUserId</code> becomes the new id. The page then goes to <code>/account</code>. A link under the form goes to <code>/login</code>.</p>
+<h3 id="account-%E2%80%94-accountpage.jsx-%E2%80%94-%2Faccount" tabindex="-1">Account — <code>AccountPage.jsx</code> — <code>/account</code></h3>
+<p><strong>The idea.</strong> An account page is private. The URL can say which section is open, and the sections share one signed-in customer.</p>
+<p><strong>What this page does.</strong></p>
+<p><code>RequireAuth</code> wraps the screen. With no <code>currentUser</code>, it redirects to <code>/login</code> and sets <code>state.from</code> to the account path including the query, so <code>/account?tab=orders</code> comes back to the orders tab after sign-in.</p>
+<p>The heading is “Hello, ” plus the first word of <code>user.name</code>. Four tabs are buttons with <code>role=&quot;tab&quot;</code>: Profile, Addresses, Wishlist, Orders. <code>selectTab</code> writes <code>?tab=</code> for every tab except Profile, which clears the query string. An unknown <code>tab</code> value falls back to Profile.</p>
+<p><strong>Profile.</strong> <code>ProfileForm</code> edits name and mobile through <code>validateProfile</code> and <code>updateProfile</code>. Email is shown disabled. It is not editable. <code>PasswordForm</code> asks for the current password, a new password of at least 8 characters, and a matching confirmation. <code>changePassword</code> checks the current password and stores the new one in plain text. Success says “Password updated.” A wrong current password says “The current password does not match.”</p>
+<p><strong>Addresses.</strong> <code>listAddresses</code> is copied into component state when the screen mounts, and replaced after each save or delete, because those functions return the new list directly. <code>AddressList</code> can edit and delete. The form is “New address” or “Edit address”. <code>validateAddress</code> runs first. <code>saveAddress(draft, editingId)</code> updates when an id is passed and appends when it is not. The first address for a user is stored with <code>isDefault: true</code>. Later ones are not. Delete calls <code>deleteAddress</code>. Cancel edit clears the draft back to <code>emptyAddress</code> (state defaults to Karnataka).</p>
+<p><strong>Wishlist.</strong> <code>useLive(readWishlist)</code> is the product list. With items, <code>ProductGrid</code> renders them and a row of “Remove {name}” buttons calls <code>removeWishlist</code>. Empty text says to save an arrangement from its page. The demo customer’s seed wishlist is Peace Lily (<code>fl_07</code>) and Wedding Aisle Posy (<code>fl_13</code>), visible after signing in as that customer.</p>
+<p><strong>Orders.</strong> <code>listOrders()</code> is the signed-in user’s orders, newest <code>createdAt</code> first. <code>OrderTable</code> links each id to <code>/account/orders/{orderId}</code>. The demo account has <code>BS-10427</code> (placed, cash on delivery) and <code>BS-10421</code> (shipped, UPI).</p>
+<h3 id="about-%E2%80%94-aboutpage.jsx-%E2%80%94-%2Fabout" tabindex="-1">About — <code>AboutPage.jsx</code> — <code>/about</code></h3>
+<p><strong>The idea.</strong> An about page is editorial. It explains the shop in sentences and answers repeated questions without making the person hunt through checkout.</p>
+<p><strong>What this page does.</strong> The heading is fixed: “Church Street, a cold room, and a rule about what we send out.” The paragraphs are <code>shop.about</code>. Beside them, “Visit” prints <code>shop.addressLines</code>, <code>shop.hours</code>, <code>shop.phoneDisplay</code>, and <code>shop.email</code>. “Questions” is a Bootstrap <code>Accordion</code> of <code>shop.faq</code>. One item is open at a time (<code>alwaysOpen={false}</code>). The five questions cover delivery outside Bengaluru, free delivery, paying on delivery, function bookings, and cancellation.</p>
+<h3 id="contact-%E2%80%94-contactpage.jsx-%E2%80%94-%2Fcontact" tabindex="-1">Contact — <code>ContactPage.jsx</code> — <code>/contact</code></h3>
+<p><strong>The idea.</strong> A contact page has two jobs: reach the shop, and recover an order without an account.</p>
+<p><strong>What this page does.</strong> The left column repeats the address, hours, phone, and email, then “Write to the bench”. <code>validateMessage</code> requires a name, an email, a message of at least 10 characters, and a mobile only when the mobile field is filled in. <code>saveMessage</code> appends the form plus a timestamp to <code>messages</code> and returns “Message kept on this browser. The shop will not receive it until a server is connected.”</p>
+<p>The right column is “Find an order”. The hint says demo orders use <code>9845012345</code>. The placeholder on the id field is <code>BS-10421</code>. <code>validateTrack</code> and <code>findGuestOrder</code> match the contact page to the order page: success navigates to <code>/orders/{id}?phone=</code>. A miss shows “No order matches that id and mobile number.”</p>
+<h3 id="not-found-%E2%80%94-notfoundpage.jsx-%E2%80%94-any-other-path" tabindex="-1">Not found — <code>NotFoundPage.jsx</code> — any other path</h3>
+<p><strong>The idea.</strong> An unknown URL should say the link failed and offer a way back, instead of a blank screen.</p>
+<p><strong>What this page does.</strong> The kicker is <code>404</code>. The heading is “That page is not in the shop.” The button goes to <code>/shop</code>. <code>path=&quot;*&quot;</code> in <code>App.jsx</code> is what selects this page. The header and footer still render, because the catch-all is inside <code>Layout</code>.</p>
+<hr>
+<h2 id="6.-the-frame-around-every-page" tabindex="-1">6. The frame around every page</h2>
+<p><code>Layout</code> is the shell. The concept is a template: shared regions stay put, and the outlet is the part that changes.</p>
+<p>The outer div is a column at least as tall as the screen (<code>min-h-screen</code>). The order inside it is:</p>
+<ol>
+<li>A skip link, “Skip to content”, pointing at <code>#main</code>. It sits off-screen until it receives keyboard focus (<code>.skip-link</code>). That lets someone jump past the header.</li>
+<li><code>Header</code>.</li>
+<li><code>&lt;main id=&quot;main&quot;&gt;</code>, which renders the <code>Outlet</code>. The outlet is the current page.</li>
+<li><code>Footer</code>.</li>
+<li><code>MiniCart</code>, which is a drawer. It is mounted even when it is closed.</li>
+<li><code>Notices</code>, the toast stack.</li>
+</ol>
+<h3 id="header.jsx" tabindex="-1"><code>Header.jsx</code></h3>
+<p>The concept is global navigation plus the two counts a shopper looks at on every page: saved items and basket items.</p>
+<p>A forest-green bar prints <code>shop.announcement</code>: “Free standard delivery across India on flower orders of ₹499 or more”.</p>
+<p>The row under it has the wordmark linking to <code>/</code>, a desktop <code>SearchSuggest</code> (<code>id=&quot;shop-search&quot;</code>, hidden below the <code>md</code> breakpoint), and three actions:</p>
+<ul>
+<li>Wishlist. Signed out, the heart links to <code>/login</code>. Signed in, it links to <code>/account?tab=wishlist</code>. A count badge appears when the wishlist length is greater than 0.</li>
+<li>Account. Signed out, “Sign in” links to <code>/login</code>. Signed in, a Bootstrap dropdown shows the first name and links to Account, Orders (<code>/account?tab=orders</code>), Wishlist, and Sign out. Sign out calls <code>logout()</code> and navigates to <code>/</code>.</li>
+<li>Basket. A button calls <code>openDrawer()</code>. The accessible name includes the count. The badge is the sum of line quantities.</li>
+</ul>
+<p>Below the <code>md</code> breakpoint a second <code>SearchSuggest</code> (<code>id=&quot;shop-search-mobile&quot;</code>) is shown, and the desktop one is hidden. Two instances keep the markup simple at each width.</p>
+<p>The nav links are Shop (<code>/shop</code>), Bouquets (<code>/shop?category=bouquets</code>), Occasions, Decorations, About, and Visit (<code>/contact</code>).</p>
+<p><code>useLive</code> is called three times, for <code>currentUser</code>, <code>readCart</code>, and <code>readWishlist</code>. Any save that fires <code>bloom-shop</code> refreshes all three.</p>
+<h3 id="searchsuggest.jsx" tabindex="-1"><code>SearchSuggest.jsx</code></h3>
+<p>The concept is typeahead: after a short query, show likely records, and let Enter run the full search.</p>
+<p><code>suggestProducts</code> returns nothing until the trimmed text is at least 2 characters, then up to 6 products whose name, blurb, or category name contains the text. Flowers and decoration packages are both eligible. Each row links to <code>product.href</code> and closes the list.</p>
+<p>Submit navigates to <code>/shop?q=</code> the trimmed text, when the text is non-empty. A pointer down outside the form closes the list. The input’s <code>aria-expanded</code> and <code>aria-controls</code> point at the listbox.</p>
+<h3 id="footer.jsx" tabindex="-1"><code>Footer.jsx</code></h3>
+<p>The concept is a second map of the shop, for people who reached the bottom, plus the facts that do not fit the header.</p>
+<p>Four columns: the name, tagline, and address; flower categories from <code>productCounts()</code> plus “Function decoration”; help links (contact, orders, basket, questions); hours, phone, and email. The bottom line says “Static shop. No payment is collected.”</p>
+<h3 id="minicart.jsx" tabindex="-1"><code>MiniCart.jsx</code></h3>
+<p>The concept is a drawer: a short version of the basket that does not navigate away from the product.</p>
+<p>It is a Bootstrap <code>Offcanvas</code> on the end edge (the right side in this writing direction), shown when <code>isDrawerOpen()</code> is true. <code>useLive</code> subscribes to that flag and to <code>readCart</code>.</p>
+<p>Each line shows the arrangement (linked, and the link closes the drawer), the name, and the line total. Flowers get minus and plus, disabled at quantity 1 and at <code>stock</code>. Decorations do not. Remove calls <code>removeCartItem</code>. An error string from those calls prints at the top.</p>
+<p>When there are lines, the drawer prints the subtotal (<code>subtotalPaise</code>, before the coupon) and two links, View basket (<code>/cart</code>) and Checkout (<code>/checkout</code>). Both close the drawer.</p>
+<h3 id="notices-inside-layout.jsx" tabindex="-1"><code>Notices</code> inside <code>Layout.jsx</code></h3>
+<p>The concept is a toast: a short confirmation that removes itself.</p>
+<p><code>useLive(readToasts)</code> is the list. Each toast is a Bootstrap <code>Toast</code> with <code>autohide</code> and <code>delay={3200}</code>. Closing it calls <code>dismissToast(id)</code>. <code>tone === 'error'</code> adds the class <code>is-error</code>, which the theme paints spine red. The calls in the product and decoration pages use the default tone, <code>success</code>, which the theme paints forest green. The stack is <code>position: fixed</code> at the bottom right and <code>aria-live=&quot;polite&quot;</code>.</p>
+<hr>
+<h2 id="7.-components" tabindex="-1">7. Components</h2>
+<p><strong>The idea.</strong> A page decides what the visit is for. A component decides how one repeated piece looks and behaves. The page passes data in through props and hears back through functions such as <code>onChange</code> and <code>onSubmit</code>.</p>
+<h3 id="account" tabindex="-1">Account</h3>
+<p><strong><code>statusLabel</code> and <code>OrderTable</code> (<code>OrderTable.jsx</code>).</strong> Status codes are stored in lowercase. <code>statusLabel</code> maps them to Placed, Packed, Shipped, Out for delivery, Delivered, and Cancelled. An unknown code is returned as-is. <code>OrderTable</code> prints “No orders yet.” when the list is empty. Otherwise it is a table: order id (link to <code>/account/orders/{id}</code>), date, status, total. The table can scroll sideways on a narrow screen (<code>min-w-[36rem]</code>).</p>
+<p><strong><code>StatusTimeline</code>.</strong> Described with the order page. It imports <code>statusLabel</code> so the words stay in one map. The happy-path steps are <code>placed</code>, <code>packed</code>, <code>shipped</code>, <code>out_for_delivery</code>, <code>delivered</code>. The demo shipped order has timestamps for the first three. Out for delivery and Delivered say “Waiting”.</p>
+<p><strong><code>ProfileForm</code>.</strong> Props are <code>user</code> and <code>onSave</code>. Local state holds the editable name and phone, field errors, a message, and a busy flag. Email is displayed from <code>user.email</code> and the input is disabled.</p>
+<p><strong><code>PasswordForm</code>.</strong> Props are <code>onSave</code>. Three password fields. The confirmation is checked only in the validator. <code>onSave</code> is called with <code>currentPassword</code> and <code>newPassword</code>.</p>
+<h3 id="cart" tabindex="-1">Cart</h3>
+<p><strong><code>CartLine</code>.</strong> Props are <code>item</code>, <code>busy</code>, <code>onQuantity</code>, and <code>onRemove</code>. It links the picture and the name to <code>item.href</code>. The subtitle is “Function decoration” or the category name. An event date is formatted with <code>formatDate</code>, and the venue is appended when present. The unit price and the line total are both shown. When a flower’s quantity is above stock, it says to lower the quantity. When stock is 0, it says “Out of stock.” Quantity buttons exist only for flowers. <code>busy</code> disables the buttons while the page is applying a change.</p>
+<p><strong><code>CartSummary</code>.</strong> Props are <code>totals</code>, an optional <code>note</code>, and <code>children</code>. It returns nothing when <code>totals</code> is missing. Rows are Subtotal, Discount (with the coupon code as the hint), Shipping (hint is <code>note</code> or <code>totals.shippingNote</code>), and GST (hint is <code>gstLabel</code>). The total sits under a darker rule. <code>children</code> render under the total, which is how the basket page inserts the Checkout link and how the checkout page inserts nothing.</p>
+<p><strong><code>CouponForm</code>.</strong> Props are <code>coupon</code>, <code>onApply</code>, and <code>onRemove</code>. With a coupon applied, it shows the code and the percent and a Remove button. Without one, it is an input, an Apply button disabled when the field is blank or busy, the hint “Try BLOOM10 for 10% off the goods.”, and any thrown message.</p>
+<h3 id="catalog" tabindex="-1">Catalog</h3>
+<p><strong><code>Arrangement</code>.</strong> The picture is an SVG, 240 by 300, drawn from <code>product.art</code>. There is no photograph. <code>bg</code> fills the rectangle. <code>accent</code> draws the motif. <code>motif</code> picks the drawing:</p>
+<table>
+<thead>
+<tr>
+<th>Motif</th>
+<th>Drawing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>petals</code></td>
+<td>Five circles, the default when the motif is anything else</td>
+</tr>
+<tr>
+<td><code>stem</code></td>
+<td>A stem and two leaves</td>
+</tr>
+<tr>
+<td><code>wreath</code></td>
+<td>A circle</td>
+</tr>
+<tr>
+<td><code>spray</code></td>
+<td>Four filled circles</td>
+</tr>
+<tr>
+<td><code>arch</code></td>
+<td>A doorway arch</td>
+</tr>
+</tbody>
+</table>
+<p><code>useLightText</code> reads the background hex and picks paper-colored text when the background is dark (weighted RGB under 150) and ink-colored text when it is light. The SVG prints “Function” or the category name, then the product name cut to 22 characters. <code>role=&quot;img&quot;</code> and <code>aria-label={product.name}</code> name the picture for assistive tech. A missing <code>art</code> object falls back to forest green, a pink accent, and petals.</p>
+<p><strong><code>Filters</code>.</strong> Props are <code>query</code>, <code>categories</code>, and <code>onChange</code>. The form’s submit is cancelled. Controls:</p>
+<ul>
+<li>Search, writes <code>q</code>.</li>
+<li>Category, the list passed in (flower categories on the shop page) plus “All categories”.</li>
+<li>Occasion, the six occasions plus “Any occasion”.</li>
+<li>Price, four bands. “Under ₹1,000” sets <code>maxPrice</code> to <code>999</code>. “₹1,000 – ₹1,999” sets both ends. “₹2,000 and above” sets <code>minPrice</code> to <code>2000</code>. “Any price” clears both. <code>priceId</code> reconstructs which band is selected from the query.</li>
+<li>Rating, “4 stars and up” or “4.5 stars and up”.</li>
+<li>Sort: Featured, Newest, Price low to high, Price high to low, Rating, Name.</li>
+</ul>
+<p><strong><code>ProductCard</code>.</strong> One product in a grid. The picture links to <code>product.href</code>. A sale badge appears when <code>compareAtPaise</code> is greater than <code>pricePaise</code>. Flowers with stock 0 get “Out of stock”. Decorations get “From”, because the price is a starting price. Under the picture: category, name, blurb, rating, price. A flower with stock from 1 to 5 adds “Only {stock} left”.</p>
+<p><strong><code>ProductGrid</code>.</strong> A list of <code>ProductCard</code>. Two columns on a phone, three from the <code>md</code> breakpoint, four from <code>xl</code>.</p>
+<p><strong><code>Rating</code>.</strong> Props are <code>value</code> (default 0) and optional <code>count</code>. Five Bootstrap icon stars: full when <code>value</code> is at least that star, half when it is within 0.5 below, otherwise empty. The paragraph’s accessible name is “{value} out of 5 stars”. The count, when passed, prints in parentheses. The catalog stores ratings such as 4.8, so the fifth star renders as a half or empty star depending on the fraction.</p>
+<p><strong><code>ReviewList</code>.</strong> Prints “No written notes yet. Be the first.” when the array is empty. Otherwise author, date, stars, and body.</p>
+<p><strong><code>ReviewForm</code>.</strong> Local rating select from 5 down to 1, default 5, and a textarea. <code>validateReview</code> requires an integer 1–5 and a body of at least 10 characters. <code>onSubmit</code> is the page’s <code>publish</code>, which calls <code>addReview</code>. Success clears the textarea and says “Note saved on this browser.”</p>
+<h3 id="checkout-pieces" tabindex="-1">Checkout pieces</h3>
+<p><strong><code>emptyAddress</code> and <code>AddressForm</code>.</strong> The blank address is name, phone, two lines, city, state <code>Karnataka</code>, and an empty PIN. <code>AddressForm</code> renders those fields. State is a <code>&lt;select&gt;</code> of <code>indianStates</code>. Hints and errors come from <code>Field</code>. Autocomplete attributes use the standard address tokens (<code>address-line1</code>, <code>postal-code</code>, and so on).</p>
+<p><strong><code>AddressList</code>.</strong> “No saved addresses yet.” when empty. Each row shows the name, a “Default” mark when <code>isDefault</code> is true, the lines, city, state, PIN, and <code>formatPhone</code>. <code>onSelect</code> adds a radio, used at checkout. <code>onEdit</code> and <code>onDelete</code> add buttons, used on the account page. Checkout does not pass edit or delete.</p>
+<p><strong><code>ShippingOptions</code>.</strong> Props are <code>methods</code>, <code>value</code>, <code>onChange</code>, <code>loading</code>, and <code>error</code>. <code>loading</code> true would say “Checking this PIN code…”. Checkout always passes <code>loading={false}</code>, because the quote is computed in the page. An error renders <code>Alert</code>. No methods and no error says “Enter a PIN code to see delivery options.” Otherwise each method is a radio with label, ETA, and “Free” or the formatted price.</p>
+<p><strong><code>PaymentOptions</code>.</strong> Props are <code>value</code>, <code>onChange</code>, and <code>error</code>. Three radios. Choosing UPI reveals an UPI id field. Choosing card reveals number, expiry, and CVV. The hint on those fields says they are not sent. Their state is private to this component. Cash on delivery reveals no extra fields. The default value from the checkout page is <code>cod</code>.</p>
+<h3 id="shared" tabindex="-1">Shared</h3>
+<p><strong><code>Field</code>.</strong> A label wrapping <code>children</code>, then a hint when there is no error, then <code>field-error</code> text when there is. The hint hides while an error is showing so the two do not compete.</p>
+<p><strong><code>Price</code>.</strong> Prints <code>formatINR(pricePaise)</code>. When <code>compareAtPaise</code> is greater, that older price follows with a line through it.</p>
+<p><strong><code>EmptyState</code>.</strong> A dashed box with a heading, optional body, and optional action node. Used for an empty catalog filter, an empty basket, and an empty checkout.</p>
+<p><strong><code>Alert</code>.</strong> A paragraph with <code>role=&quot;alert&quot;</code>. The default tone is <code>error</code> (spine border and text). Any other tone uses forest on moss. <code>ShippingOptions</code> is the one caller.</p>
+<p><strong><code>RequireAuth</code>.</strong> Reads <code>currentUser</code> through <code>useLive</code>. A missing user renders <code>&lt;Navigate to=&quot;/login&quot; replace /&gt;</code> with <code>state.from</code> set to the current path and query. <code>replace</code> means the guarded URL does not stay in the back stack. A present user renders <code>children</code>.</p>
+<hr>
+<h2 id="8.-domain-code" tabindex="-1">8. Domain code</h2>
+<p><strong>The idea.</strong> Pages should ask for a result. They should not each invent a GST formula or a storage key. The <code>domain</code> folder is that shared layer. <code>data</code> holds the raw facts. <code>domain</code> interprets them.</p>
+<h3 id="money.js" tabindex="-1"><code>money.js</code></h3>
+<p><code>formatINR(paise)</code> divides by 100. Whole rupees use a formatter with no decimal places. Any other amount uses two decimal places. Both use the <code>en-IN</code> locale and the INR currency, so the symbol and the lakh-style grouping come from the platform.</p>
+<p><code>formatDate(iso)</code> returns an empty string for a missing value. Otherwise it formats with day, short month, and year in <code>en-IN</code>, for example a date in October 2026.</p>
+<h3 id="pricing.js" tabindex="-1"><code>pricing.js</code></h3>
+<p>Constants, in paise:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Paise</th>
+<th>Rupees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FREE_SHIPPING_AT</code></td>
+<td>49900</td>
+<td>₹499</td>
+</tr>
+<tr>
+<td><code>STANDARD_SHIPPING</code></td>
+<td>4900</td>
+<td>₹49</td>
+</tr>
+<tr>
+<td><code>EXPRESS_SHIPPING</code></td>
+<td>9900</td>
+<td>₹99</td>
+</tr>
+<tr>
+<td><code>REMOTE_SHIPPING</code></td>
+<td>14900</td>
+<td>₹149</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>findCoupon(code)</code></strong> trims and uppercases the code and finds it in <code>coupons</code> from <code>demo.js</code>. The only coupon is <code>{ code: 'BLOOM10', percent: 10 }</code>. Anything else returns <code>null</code>.</p>
+<p><strong><code>priceLines(items, coupon)</code></strong> sums <code>pricePaise * quantity</code> into <code>subtotalPaise</code>. The discount is <code>Math.round(subtotal * percent / 100)</code> when a coupon is present, otherwise 0. <code>goodsPaise</code> is subtotal minus discount.</p>
+<p><strong><code>gstFor(items, discountPaise)</code></strong> splits lines into flower and decoration by <code>lineTotalPaise</code>. The discount is split in that same proportion. The flower share of the discount is rounded, and the decoration share is the remainder, so the two shares add up to the discount. Flower GST is 5 percent of the flower goods after that share. Decoration GST is 18 percent. Each is rounded to the nearest paise. <code>gstLabel</code> is “5% on flowers”, “18% on decoration”, or both joined with “ · ”. An empty basket returns GST 0 and the label “GST”.</p>
+<p>These percents are demo rates written on the quote. They are not a tax filing.</p>
+<p><strong><code>hasFlowers(items)</code></strong> is true when any line has <code>kind === 'flower'</code>.</p>
+<p><strong><code>resolveMethods(pincode, goodsPaise, items)</code></strong> picks the delivery choices:</p>
+<ul>
+<li>No flowers: one method, <code>event</code>, “Event booking”, “We confirm by phone”, ₹0. The PIN code is not consulted. A decoration-only basket can use <code>999999</code>.</li>
+<li>Flowers, and the PIN is not 6 digits starting from 1–9: error “Enter a 6-digit PIN code.”</li>
+<li>Flowers, PIN exactly <code>999999</code>: error “We do not deliver flowers to this PIN code yet.”</li>
+<li>Flowers, PIN starting with <code>79</code>, <code>18</code>, or <code>19</code>: one method, <code>remote</code>, “Remote delivery”, “7–12 days”, ₹149.</li>
+<li>Any other valid flower PIN: <code>standard</code> (“Standard delivery”, “2–4 days”, ₹0 when goods after coupon are at least ₹499, otherwise ₹49) and <code>express</code> (“Express delivery”, “1–2 days”, ₹99). Express is never free.</li>
+</ul>
+<p><strong><code>estimateShipping(items, goodsPaise)</code></strong> is the basket-page guess, before a PIN exists. No flowers: shipping ₹0 and the note “Event booking. No courier charge.” Flowers at or above ₹499 after the coupon: ₹0 and a note that checkout will confirm from the PIN. Otherwise ₹49 and a note that the figure is the estimated standard rate.</p>
+<p><strong><code>quoteOrder(cart, { pincode, shippingMethodId })</code></strong> calls <code>resolveMethods</code>. On an error it returns <code>{ error, quote: null, methods: [] }</code>. Otherwise it picks the method whose id matches, or the first method, and returns the methods plus a quote. The quote is the cart fields with <code>shippingPaise</code>, <code>shippingMethod</code>, <code>shippingNote</code>, and <code>totalPaise</code> replaced. The total is goods plus shipping plus GST.</p>
+<p>A basket of flowers and a decoration together is priced as a flower basket: one shipping method for the whole order, 5 percent on the flower portion, 18 percent on the decoration portion.</p>
+<h3 id="catalog.js" tabindex="-1"><code>catalog.js</code></h3>
+<p><strong><code>presentProduct</code></strong> copies a raw product and adds <code>categoryName</code>, <code>occasionNames</code>, and <code>href</code>. Decoration hrefs are <code>/decorations/{slug}</code>. Flower hrefs are <code>/shop/{slug}</code>.</p>
+<p><strong><code>getProduct(slug)</code></strong> and <strong><code>getProductById(productId)</code></strong> return the presented product or <code>null</code>.</p>
+<p><strong><code>productCounts</code></strong> maps the four flower categories and counts flowers in each. <strong><code>occasionCounts</code></strong> does the same for the six occasions. A flower can sit in several occasions, so the occasion counts can add up to more than 16.</p>
+<p><strong><code>matchesQuery</code></strong> keeps a product when:</p>
+<ul>
+<li><code>q</code> is empty, or the lowercased name, blurb, description, category name, and includes contain it</li>
+<li><code>category</code> is empty or equal</li>
+<li><code>occasion</code> is empty or included</li>
+<li>price is within min and max, after multiplying the query rupees by 100</li>
+<li><code>rating</code> is empty or the product rating is greater than or equal to it</li>
+</ul>
+<p><strong><code>sortProducts</code></strong> copies the list, then sorts by <code>addedOn</code> descending (<code>newest</code>), price ascending, price descending, rating descending, or name with <code>localeCompare</code>. The default, used for <code>featured</code> and any other value, sorts featured products first and then by rating descending.</p>
+<p><strong><code>listProducts(query)</code></strong> defaults <code>kind</code> to <code>flower</code> and <code>pageSize</code> to 8. It filters by kind, presents, matches, sorts, and slices. The return value is <code>{ data, page, pageSize, total }</code>. <code>page</code> is at least 1. A page past the end yields an empty <code>data</code> array and the real <code>total</code>.</p>
+<p><strong><code>suggestProducts(term)</code></strong> needs 2 characters. It searches name, blurb, and category name across both kinds and returns at most 6.</p>
+<p><strong><code>relatedProducts(product, limit = 4)</code></strong> keeps the same kind, skips the product itself, and keeps items that share the category or any occasion. The order is the order in <code>products.js</code>. It does not re-sort by rating.</p>
+<p><strong><code>featuredProducts(kind)</code></strong> and <strong><code>bestsellerProducts()</code></strong> filter the flags. Bestsellers are flowers only. Home then slices bestsellers to 4 and featured decorations to 3.</p>
+<h3 id="query.js" tabindex="-1"><code>query.js</code></h3>
+<p>Covered in the routes section. The two functions are <code>catalogQueryFromParams</code> and <code>toCatalogParams</code>. They are the only place that knows the query key names.</p>
+<h3 id="states.js" tabindex="-1"><code>states.js</code></h3>
+<p><code>indianStates</code> is 28 states and 8 union territories, in the order the address dropdown shows them. The default selected value from <code>emptyAddress</code> is Karnataka, which is in the list.</p>
+<h3 id="validators.js" tabindex="-1"><code>validators.js</code></h3>
+<p>Small checks used everywhere:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clean</code></td>
+<td>Trim. <code>null</code> and <code>undefined</code> become an empty string</td>
+</tr>
+<tr>
+<td><code>normalizePhone</code></td>
+<td>Keep digits. A 12-digit number starting with <code>91</code> drops <code>91</code>. An 11-digit number starting with <code>0</code> drops <code>0</code></td>
+</tr>
+<tr>
+<td><code>formatPhone</code></td>
+<td>A 10-digit result prints as <code>+91</code> plus a space, five digits, a space, five digits. Anything else is returned unchanged</td>
+</tr>
+<tr>
+<td><code>isEmail</code></td>
+<td>Contains text, <code>@</code>, text, <code>.</code>, text. This is a simple check</td>
+</tr>
+<tr>
+<td><code>isIndianMobile</code></td>
+<td>Normalized form matches <code>[6-9]</code> and nine more digits</td>
+</tr>
+<tr>
+<td><code>isPincode</code></td>
+<td>Six digits, and the first is not <code>0</code></td>
+</tr>
+</tbody>
+</table>
+<p>Form validators all return <code>{ ok, errors }</code> where <code>errors</code> is a map of field name to sentence:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Used by</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>validateAddress</code></td>
+<td>Account, and checkout’s new address</td>
+<td>Recipient name, mobile, line 1, city, state, PIN. Line 2 is optional</td>
+</tr>
+<tr>
+<td><code>validateContactDetails</code></td>
+<td>Checkout contact, register, enquiry</td>
+<td>Name, email, mobile</td>
+</tr>
+<tr>
+<td><code>validateCheckout</code></td>
+<td>Checkout submit</td>
+<td>Contact, plus either a saved <code>addressId</code> or a valid new address, plus <code>shippingMethodId</code>, plus payment <code>upi</code>, <code>card</code>, or <code>cod</code></td>
+</tr>
+<tr>
+<td><code>validateLogin</code></td>
+<td>Sign in</td>
+<td>Email shape, password non-empty</td>
+</tr>
+<tr>
+<td><code>validateRegister</code></td>
+<td>Register</td>
+<td>Contact details, password length at least 8</td>
+</tr>
+<tr>
+<td><code>validateProfile</code></td>
+<td>Account profile</td>
+<td>Name, mobile. The field key for the name is <code>name</code></td>
+</tr>
+<tr>
+<td><code>validatePasswordChange</code></td>
+<td>Account password</td>
+<td>Current password present, new password length at least 8, confirmation equal to the new password</td>
+</tr>
+<tr>
+<td><code>validateReview</code></td>
+<td>Review form</td>
+<td>Integer rating 1–5, body length at least 10</td>
+</tr>
+<tr>
+<td><code>validateMessage</code></td>
+<td>Contact message</td>
+<td>Name, email, message length at least 10. Phone is checked only when it is non-empty</td>
+</tr>
+<tr>
+<td><code>validateNewsletter</code></td>
+<td>Home</td>
+<td>Email shape. The argument is the string, not an object</td>
+</tr>
+<tr>
+<td><code>validateEventBooking</code></td>
+<td>Decoration booking</td>
+<td>Venue present. Date present and at least <code>leadDays</code> ahead of today at local midnight</td>
+</tr>
+<tr>
+<td><code>validateEnquiry</code></td>
+<td>Decoration enquiry</td>
+<td>Contact details, a preferred date, message length at least 10</td>
+</tr>
+<tr>
+<td><code>validateTrack</code></td>
+<td>Contact lookup and the order page lookup</td>
+<td>Order id present, mobile is an Indian mobile</td>
+</tr>
+</tbody>
+</table>
+<p><code>validateRegister</code> spreads <code>validateContactDetails</code>, which records the name error under <code>fullName</code>. The register field reads <code>errors.fullName</code> or <code>errors.name</code>.</p>
+<h3 id="storage.js" tabindex="-1"><code>storage.js</code></h3>
+<p><strong>The idea.</strong> One module owns the browser store. Callers get plain objects back. They never call <code>localStorage</code> themselves.</p>
+<p>The key is <code>bloom.shop.v1</code>.</p>
+<p><strong>The stored shape.</strong> <code>seed()</code> builds the first value:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Seed</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>users</code></td>
+<td>one user, Meera Iyer</td>
+<td>Accounts, including the plain-text <code>password</code></td>
+</tr>
+<tr>
+<td><code>addresses</code></td>
+<td>her Residency Road address</td>
+<td>Saved addresses, each with <code>userId</code></td>
+</tr>
+<tr>
+<td><code>wishlist</code></td>
+<td><code>{ usr_demo: ['fl_07', 'fl_13'] }</code></td>
+<td>Product ids per user id</td>
+</tr>
+<tr>
+<td><code>orders</code></td>
+<td><code>BS-10421</code>, <code>BS-10427</code></td>
+<td>Full order snapshots</td>
+</tr>
+<tr>
+<td><code>reviews</code></td>
+<td><code>[]</code></td>
+<td>Notes written in this browser. Seed notes live in <code>reviews.js</code>, not here</td>
+</tr>
+<tr>
+<td><code>messages</code></td>
+<td><code>[]</code></td>
+<td>Contact form submissions</td>
+</tr>
+<tr>
+<td><code>enquiries</code></td>
+<td><code>[]</code></td>
+<td>“A different design” submissions</td>
+</tr>
+<tr>
+<td><code>newsletter</code></td>
+<td><code>[]</code></td>
+<td>Email strings</td>
+</tr>
+<tr>
+<td><code>cart</code></td>
+<td><code>{ items: [], couponCode: null }</code></td>
+<td>The one basket for this browser. It is not split per user</td>
+</tr>
+<tr>
+<td><code>sessionUserId</code></td>
+<td><code>null</code></td>
+<td>Who is signed in. <code>null</code> is a guest. The demo user exists before anyone signs in</td>
+</tr>
+</tbody>
+</table>
+<p><code>loadState</code> reads the key. A missing or unreadable value writes the seed and returns it. A readable value is merged over the seed, and <code>cart</code> is merged again so a partial cart still has <code>items</code> and <code>couponCode</code>. Merging means a newer field added to <code>seed()</code> appears for an old browser, while arrays the browser already stored replace the seed arrays.</p>
+<p><code>saveState</code> writes JSON and calls <code>notifyShop</code>, which dispatches <code>new Event('bloom-shop')</code> on <code>window</code>. On the server there is no <code>window</code>, and <code>notifyShop</code> returns immediately. This app does not render on a server. The guard is there so the module can be imported in that setting.</p>
+<p><code>update(mutator)</code> loads, lets the function change the object, and saves.</p>
+<p><code>currentUser()</code> returns <code>{ userId, name, email, phone }</code> or <code>null</code>. The password stays in the store.</p>
+<p><code>login</code>, <code>registerAccount</code>, <code>logout</code>, <code>updateProfile</code>, and <code>changePassword</code> are the session writes. They are described with the sign-in, register, and account pages. Logout only clears <code>sessionUserId</code>. The basket is left as it is.</p>
+<p><strong>Basket lines stored on disk</strong> are small: <code>lineId</code> (the product id), <code>productId</code>, <code>quantity</code>, <code>eventDate</code>, <code>venue</code>, <code>note</code>. Names and prices are not stored on the line. <code>presentCart</code> looks the product up again, so a renamed product in <code>products.js</code> shows the new name in an old basket. A product id that no longer exists is dropped from the presented cart. The raw line can still sit in JSON until the cart is rewritten.</p>
+<p><code>presentCart</code> builds the object pages actually read:</p>
+<ul>
+<li><code>items</code>: presented lines with slug, name, kind, category, price, quantity, stock (decorations report stock 1), art, href, event fields, and <code>lineTotalPaise</code></li>
+<li><code>coupon</code>: the coupon object or <code>null</code></li>
+<li><code>subtotalPaise</code>, <code>discountPaise</code>, <code>goodsPaise</code> from <code>priceLines</code></li>
+<li><code>gstPaise</code>, <code>gstLabel</code> from <code>gstFor</code></li>
+<li><code>shippingPaise</code>, <code>shippingNote</code> from <code>estimateShipping</code></li>
+<li><code>totalPaise</code>: goods + that shipping estimate + GST</li>
+</ul>
+<p><code>readCart</code> is <code>presentCart(loadState())</code>.</p>
+<p><code>addCartItem(productId, quantity = 1, extra)</code> throws when the product is missing, when a flower is out of stock, or when the resulting flower quantity would pass <code>stock</code>. An existing line for that product id is updated in place. Quantity for a decoration is forced to 1. <code>extra.eventDate</code>, <code>venue</code>, and <code>note</code> replace the previous ones when passed. The function saves and returns the presented cart.</p>
+<p><code>updateCartItem</code> forces quantity to at least 1, rejects a flower quantity above stock, and rejects a decoration quantity above 1 (“A decoration package is booked once.”).</p>
+<p><code>removeCartItem</code> filters that product out. <code>clearCart</code> sets items to <code>[]</code> and <code>couponCode</code> to <code>null</code>.</p>
+<p><code>applyCoupon</code> uses <code>findCoupon</code>. A miss throws “That coupon is not valid. Try BLOOM10.” A hit stores <code>coupon.code</code>. <code>removeCoupon</code> sets the code to <code>null</code>.</p>
+<p><strong>Addresses.</strong> <code>listAddresses</code> returns <code>[]</code> when nobody is signed in, otherwise that user’s addresses. <code>saveAddress(input, addressId)</code> requires a session. With an id, it updates the matching row or throws “That address is not on this account.” Without an id, it pushes <code>addr_</code> plus eight hex characters. <code>isDefault</code> is true when the user had no address yet. <code>deleteAddress</code> removes the row when it belongs to the session.</p>
+<p><strong>Orders.</strong> <code>canSee(order, state, phone)</code> is true when the session user id equals <code>order.userId</code>, or when the normalized phone equals <code>order.phone</code>.</p>
+<p><code>listOrders</code> returns the session user’s orders, newest <code>createdAt</code> first, or <code>[]</code> for a guest.</p>
+<p><code>findGuestOrder(orderId, phone)</code> matches id case-insensitively and phone after <code>normalizePhone</code>. A miss throws “No order matches that id and mobile number.”</p>
+<p><code>getOrder(orderId, phone)</code> finds by id, then requires <code>canSee</code>. A miss throws “We could not find that order.”</p>
+<p><code>placeOrder(input)</code> rebuilds the cart, rejects an empty basket, rejects a flower line whose quantity is above the current catalog stock, and re-quotes with the PIN and shipping method. The order object is:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>orderId</code></td>
+<td><code>BS-</code> plus <code>10430 + orders.length</code>. With the two seed orders, the next id is <code>BS-10432</code></td>
+</tr>
+<tr>
+<td><code>userId</code></td>
+<td><code>sessionUserId</code>, or <code>null</code> for a guest</td>
+</tr>
+<tr>
+<td><code>email</code>, <code>phone</code>, <code>fullName</code></td>
+<td>Cleaned contact</td>
+</tr>
+<tr>
+<td><code>items</code></td>
+<td>A snapshot: product id, slug, name, kind, price, quantity, line total, art, event date, venue, note. Later catalog edits do not change this snapshot</td>
+</tr>
+<tr>
+<td><code>shippingAddress</code></td>
+<td>The address object from the page</td>
+</tr>
+<tr>
+<td><code>shippingMethod</code></td>
+<td>The method object from the quote</td>
+</tr>
+<tr>
+<td><code>paymentMethod</code></td>
+<td><code>upi</code>, <code>card</code>, or <code>cod</code></td>
+</tr>
+<tr>
+<td><code>couponCode</code></td>
+<td>The code or <code>null</code></td>
+</tr>
+<tr>
+<td>money fields</td>
+<td>Copied from the quote, including <code>gstLabel</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>placed</code></td>
+</tr>
+<tr>
+<td><code>timeline</code></td>
+<td>One entry, “Order placed”, with the current time</td>
+</tr>
+<tr>
+<td><code>createdAt</code></td>
+<td>The same current time, as an ISO string</td>
+</tr>
+</tbody>
+</table>
+<p>The order is inserted at the front of <code>orders</code>. The cart is cleared. When <code>saveAddress</code> is true and someone is signed in, the address is also pushed, with <code>isDefault</code> when it is their first. Card numbers and UPI ids are not on this object.</p>
+<p><code>cancelOrder</code> uses <code>canSee</code>, allows the change only from <code>placed</code>, sets <code>cancelled</code>, and appends a timeline entry.</p>
+<p><strong>Wishlist.</strong> <code>readWishlist</code> maps the session user’s ids through <code>getProductById</code> and drops missing products. A guest gets <code>[]</code>. <code>addWishlist</code> requires a session and stores a set of ids. <code>removeWishlist</code> filters one id out. A guest remove returns <code>[]</code>.</p>
+<p><strong>Reviews, newsletter, messages, enquiries.</strong> <code>reviewsFor</code> concatenates <code>data/reviews.js</code> with <code>state.reviews</code>, filters by product id, and sorts newest first. <code>addReview</code> requires a session, stores <code>rv_</code> plus eight characters, the user’s name, the rating, the cleaned body, and the time. <code>saveNewsletter</code> lowercases the email and appends it when it is new. <code>saveMessage</code> and <code>saveEnquiry</code> append the input plus <code>at</code>. Their return values are the sentences the forms print. They are quoted in the page sections above.</p>
+<p>The demo password is stored in plain text inside this browser key. That is acceptable for this stand-in. Do not copy the pattern into a server.</p>
+<hr>
+<h2 id="9.-hooks-and-short-lived-screen-state" tabindex="-1">9. Hooks and short-lived screen state</h2>
+<h3 id="uselive(read)-%E2%80%94-src%2Fhooks%2Fuselive.js" tabindex="-1"><code>useLive(read)</code> — <code>src/hooks/useLive.js</code></h3>
+<p><strong>The idea.</strong> Two components can show the same saved fact if each one re-reads it when the fact changes.</p>
+<p><code>useState(() =&gt; read())</code> reads once on mount. An effect subscribes to <code>bloom-shop</code> on <code>window</code> and calls <code>read()</code> again into that state. The effect’s cleanup removes the listener. The dependency is <code>read</code>, so the listener always calls the function that was passed on the latest render. Pages pass stable functions declared in <code>storage.js</code> and <code>screen.js</code> (<code>currentUser</code>, <code>readCart</code>, <code>readWishlist</code>, <code>isDrawerOpen</code>, <code>readToasts</code>).</p>
+<p><code>useLive</code> does not know what it is reading. The drawer flag and the basket both use it.</p>
+<h3 id="usetitle(title)-%E2%80%94-src%2Fhooks%2Fusetitle.js" tabindex="-1"><code>useTitle(title)</code> — <code>src/hooks/useTitle.js</code></h3>
+<p><strong>The idea.</strong> The browser tab title should name the screen.</p>
+<p>The effect sets <code>document.title</code> to <code>Bloom Street</code> when <code>title</code> is empty, and to <code>{title} · Bloom Street</code> otherwise. It runs again when <code>title</code> changes. The product page passes the product name, so a slug change updates the tab.</p>
+<h3 id="src%2Fui%2Fscreen.js" tabindex="-1"><code>src/ui/screen.js</code></h3>
+<p><strong>The idea.</strong> Some UI is only for this moment. Putting it in <code>localStorage</code> would reopen a drawer the person had already closed, after a refresh.</p>
+<p>Module variables hold <code>drawerOpen</code> (starts <code>false</code>) and <code>toasts</code> (starts <code>[]</code>). <code>openDrawer</code>, <code>closeDrawer</code>, <code>pushToast(message, tone = 'success')</code>, and <code>dismissToast(id)</code> change those variables and call <code>notifyShop()</code> so <code>useLive</code> listeners render again. A toast id is <code>crypto.randomUUID()</code>. This file imports <code>notifyShop</code> from <code>storage.js</code> and does not write the key itself.</p>
+<p>Because the variables live in the module, they survive client-side navigation and reset when the JavaScript is loaded again.</p>
+<hr>
+<h2 id="10.-words-and-catalog-data" tabindex="-1">10. Words and catalog data</h2>
+<h3 id="src%2Fcontent%2Fshop.js" tabindex="-1"><code>src/content/shop.js</code></h3>
+<p>One object, <code>shop</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it feeds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>“Bloom Street”, in the header and footer</td>
+</tr>
+<tr>
+<td><code>tagline</code></td>
+<td>Footer</td>
+</tr>
+<tr>
+<td><code>announcement</code></td>
+<td>The green bar</td>
+</tr>
+<tr>
+<td><code>addressLines</code></td>
+<td><code>['18 Church Street', 'Bengaluru 560001', 'Karnataka']</code>, on About, Contact, and the footer</td>
+</tr>
+<tr>
+<td><code>phoneDisplay</code></td>
+<td><code>+91 80 4567 2210</code></td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td><code>hello@bloomstreet.test</code></td>
+</tr>
+<tr>
+<td><code>hours</code></td>
+<td>Monday–Saturday 9:00–20:00, Sunday 10:00–18:00</td>
+</tr>
+<tr>
+<td><code>hero</code></td>
+<td>Home kicker, title, lede, and <code>featuredSlug</code> <code>monsoon-rose-bouquet</code></td>
+</tr>
+<tr>
+<td><code>quotes</code></td>
+<td>Three carousel quotes, from Meera in Indiranagar, a wedding on Lavelle Road, and Arjun in Jayanagar</td>
+</tr>
+<tr>
+<td><code>about</code></td>
+<td>Three paragraphs on the about page</td>
+</tr>
+<tr>
+<td><code>faq</code></td>
+<td>Five accordion items on the about page</td>
+</tr>
+</tbody>
+</table>
+<p>Changing a sentence here changes the page. No component copies these strings.</p>
+<h3 id="src%2Fdata%2Fcategories.js" tabindex="-1"><code>src/data/categories.js</code></h3>
+<p><strong>Flower categories</strong> (<code>categories</code>): Bouquets <code>bouquets</code>, Bunches <code>bunches</code>, Plants <code>plants</code>, Hampers <code>hampers</code>. Each has a <code>categoryId</code>, slug, name, and blurb.</p>
+<p><strong>Occasions</strong> (<code>occasions</code>): Birthday, Anniversary, Wedding, Sympathy, Congratulations, Just because. Slugs are <code>birthday</code>, <code>anniversary</code>, <code>wedding</code>, <code>sympathy</code>, <code>congratulations</code>, <code>just-because</code>.</p>
+<p><strong>Decoration categories</strong> (<code>decorationCategories</code>): Wedding, Engagement, Birthday function (<code>birthday</code>), Housewarming, Corporate. The birthday slug is the same word as the flower occasion. They do not collide, because decoration filters pass <code>kind: 'decoration'</code> and the shop filters flowers.</p>
+<p><code>categoryName(slug)</code> looks in flower categories first, then decoration categories, then returns the slug. <code>occasionName(slug)</code> looks up the occasion or returns the slug.</p>
+<h3 id="src%2Fdata%2Fproducts.js" tabindex="-1"><code>src/data/products.js</code></h3>
+<p><code>products</code> is a single array of 22 objects. Flowers use ids <code>fl_01</code> through <code>fl_16</code>. Packages use <code>dc_01</code> through <code>dc_06</code>.</p>
+<p>Fields on every product:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>productId</code></td>
+<td>Stable id used by the basket, wishlist, reviews, and orders</td>
+</tr>
+<tr>
+<td><code>slug</code></td>
+<td>URL piece</td>
+</tr>
+<tr>
+<td><code>name</code>, <code>blurb</code>, <code>description</code></td>
+<td>Card title, card sentence, detail paragraph</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>flower</code> or <code>decoration</code></td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>A slug from the category lists</td>
+</tr>
+<tr>
+<td><code>occasions</code></td>
+<td>Occasion slugs. A product can have several</td>
+</tr>
+<tr>
+<td><code>pricePaise</code></td>
+<td>Current price</td>
+</tr>
+<tr>
+<td><code>compareAtPaise</code></td>
+<td>Previous price, or <code>null</code>. The card shows a sale when this is greater than <code>pricePaise</code></td>
+</tr>
+<tr>
+<td><code>includes</code></td>
+<td>Bullet list on the detail page</td>
+</tr>
+<tr>
+<td><code>stock</code></td>
+<td>Flowers: how many can be added. The Succulent Trio is <code>0</code>. Decorations also have a stock number. The basket treats a decoration quantity limit as 1, so that stock number does not cap the booking</td>
+</tr>
+<tr>
+<td><code>addedOn</code></td>
+<td><code>YYYY-MM-DD</code>, used by the Newest sort</td>
+</tr>
+<tr>
+<td><code>rating</code></td>
+<td>Number shown on the card, such as <code>4.8</code></td>
+</tr>
+<tr>
+<td><code>reviewCount</code></td>
+<td>Number shown next to the stars. It is copy in the catalog. It is not the length of <code>reviews.js</code></td>
+</tr>
+<tr>
+<td><code>featured</code>, <code>bestseller</code></td>
+<td>Booleans for the home sections and the default sort</td>
+</tr>
+<tr>
+<td><code>art</code></td>
+<td><code>{ bg, accent, motif }</code> for the SVG</td>
+</tr>
+<tr>
+<td><code>leadDays</code></td>
+<td>Decoration packages only. Days of notice required to book</td>
+</tr>
+</tbody>
+</table>
+<p><code>placeOrder</code> checks flower stock and does not reduce it. Stock stays at the number in this file for the life of the page.</p>
+<h4 id="flowers" tabindex="-1">Flowers</h4>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Slug</th>
+<th>Name</th>
+<th>Category</th>
+<th>Rupees</th>
+<th>Stock</th>
+<th>Occasions</th>
+<th>Flags</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fl_01</code></td>
+<td><code>monsoon-rose-bouquet</code></td>
+<td>Monsoon Rose Bouquet</td>
+<td>Bouquets</td>
+<td>1299</td>
+<td>14</td>
+<td>Anniversary, Just because</td>
+<td>Featured, bestseller. Motif <code>petals</code></td>
+</tr>
+<tr>
+<td><code>fl_02</code></td>
+<td><code>white-lily-hand-tie</code></td>
+<td>White Lily Hand-tie</td>
+<td>Bouquets</td>
+<td>1499</td>
+<td>8</td>
+<td>Sympathy, Congratulations</td>
+<td>Featured. Motif <code>stem</code></td>
+</tr>
+<tr>
+<td><code>fl_03</code></td>
+<td><code>birthday-garden-bunch</code></td>
+<td>Birthday Garden Bunch</td>
+<td>Bouquets</td>
+<td>899, was 1099</td>
+<td>20</td>
+<td>Birthday</td>
+<td>Bestseller, on sale. Motif <code>spray</code></td>
+</tr>
+<tr>
+<td><code>fl_04</code></td>
+<td><code>marigold-toran-bunch</code></td>
+<td>Marigold Toran Bunch</td>
+<td>Bunches</td>
+<td>349</td>
+<td>30</td>
+<td>Just because, Wedding</td>
+<td>Bestseller. Motif <code>wreath</code></td>
+</tr>
+<tr>
+<td><code>fl_05</code></td>
+<td><code>tuberose-night-bunch</code></td>
+<td>Tuberose Night Bunch</td>
+<td>Bunches</td>
+<td>499</td>
+<td>3</td>
+<td>Congratulations, Anniversary</td>
+<td>Motif <code>stem</code>. The card says only 3 left</td>
+</tr>
+<tr>
+<td><code>fl_06</code></td>
+<td><code>mixed-stem-bucket</code></td>
+<td>Mixed Stem Bucket</td>
+<td>Bunches</td>
+<td>599</td>
+<td>16</td>
+<td>Just because, Birthday</td>
+<td>Motif <code>spray</code></td>
+</tr>
+<tr>
+<td><code>fl_07</code></td>
+<td><code>peace-lily</code></td>
+<td>Peace Lily</td>
+<td>Plants</td>
+<td>799</td>
+<td>11</td>
+<td>Sympathy, Congratulations</td>
+<td>Featured. On the demo wishlist. Motif <code>stem</code></td>
+</tr>
+<tr>
+<td><code>fl_08</code></td>
+<td><code>jasmine-pot</code></td>
+<td>Jasmine Pot</td>
+<td>Plants</td>
+<td>699</td>
+<td>7</td>
+<td>Wedding, Just because</td>
+<td>Motif <code>petals</code></td>
+</tr>
+<tr>
+<td><code>fl_09</code></td>
+<td><code>succulent-trio</code></td>
+<td>Succulent Trio</td>
+<td>Plants</td>
+<td>649, was 799</td>
+<td>0</td>
+<td>Birthday, Just because</td>
+<td>On sale, out of stock. Motif <code>wreath</code></td>
+</tr>
+<tr>
+<td><code>fl_10</code></td>
+<td><code>rose-chocolate-hamper</code></td>
+<td>Rose and Chocolate Hamper</td>
+<td>Hampers</td>
+<td>1899</td>
+<td>6</td>
+<td>Anniversary, Birthday</td>
+<td>Featured, bestseller. Motif <code>petals</code></td>
+</tr>
+<tr>
+<td><code>fl_11</code></td>
+<td><code>new-baby-hamper</code></td>
+<td>New Baby Hamper</td>
+<td>Hampers</td>
+<td>1599</td>
+<td>5</td>
+<td>Congratulations</td>
+<td>Motif <code>wreath</code>. The card says only 5 left</td>
+</tr>
+<tr>
+<td><code>fl_12</code></td>
+<td><code>sorry-softly</code></td>
+<td>Sorry, Softly</td>
+<td>Bouquets</td>
+<td>999</td>
+<td>9</td>
+<td>Sympathy</td>
+<td>Motif <code>stem</code></td>
+</tr>
+<tr>
+<td><code>fl_13</code></td>
+<td><code>wedding-aisle-posy</code></td>
+<td>Wedding Aisle Posy</td>
+<td>Bouquets</td>
+<td>2199</td>
+<td>4</td>
+<td>Wedding</td>
+<td>Featured. On the demo wishlist. Motif <code>wreath</code>. The card says only 4 left</td>
+</tr>
+<tr>
+<td><code>fl_14</code></td>
+<td><code>coral-gerbera-wrap</code></td>
+<td>Coral Gerbera Wrap</td>
+<td>Bouquets</td>
+<td>749</td>
+<td>18</td>
+<td>Birthday, Congratulations</td>
+<td>Motif <code>petals</code></td>
+</tr>
+<tr>
+<td><code>fl_15</code></td>
+<td><code>orchid-stem-gift</code></td>
+<td>Orchid Stem Gift</td>
+<td>Plants</td>
+<td>1199, was 1399</td>
+<td>6</td>
+<td>Congratulations, Anniversary</td>
+<td>Bestseller, on sale. Motif <code>arch</code></td>
+</tr>
+<tr>
+<td><code>fl_16</code></td>
+<td><code>festival-marigold-hamper</code></td>
+<td>Festival Marigold Hamper</td>
+<td>Hampers</td>
+<td>1399, was 1699</td>
+<td>10</td>
+<td>Just because, Wedding</td>
+<td>On sale. Motif <code>wreath</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="decoration-packages" tabindex="-1">Decoration packages</h4>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Slug</th>
+<th>Name</th>
+<th>Category</th>
+<th>Starting rupees</th>
+<th>Lead</th>
+<th>Flags</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dc_01</code></td>
+<td><code>wedding-mandap</code></td>
+<td>Wedding Mandap and Aisle</td>
+<td>Wedding</td>
+<td>85000</td>
+<td>21 days</td>
+<td>Featured, bestseller. Motif <code>arch</code></td>
+</tr>
+<tr>
+<td><code>dc_02</code></td>
+<td><code>engagement-entrance</code></td>
+<td>Engagement Entrance</td>
+<td>Engagement</td>
+<td>35000</td>
+<td>14 days</td>
+<td>Featured. Motif <code>arch</code></td>
+</tr>
+<tr>
+<td><code>dc_03</code></td>
+<td><code>birthday-stage</code></td>
+<td>Birthday Stage</td>
+<td>Birthday function</td>
+<td>18000</td>
+<td>7 days</td>
+<td>Bestseller. Motif <code>spray</code></td>
+</tr>
+<tr>
+<td><code>dc_04</code></td>
+<td><code>housewarming-pooja</code></td>
+<td>Housewarming Pooja Flowers</td>
+<td>Housewarming</td>
+<td>12000</td>
+<td>5 days</td>
+<td>Motif <code>wreath</code></td>
+</tr>
+<tr>
+<td><code>dc_05</code></td>
+<td><code>corporate-lobby</code></td>
+<td>Corporate Lobby Installation</td>
+<td>Corporate</td>
+<td>45000</td>
+<td>10 days</td>
+<td>Motif <code>arch</code></td>
+</tr>
+<tr>
+<td><code>dc_06</code></td>
+<td><code>reception-arch</code></td>
+<td>Reception Entrance Arch</td>
+<td>Wedding</td>
+<td>28000</td>
+<td>14 days</td>
+<td>Featured. Motif <code>arch</code></td>
+</tr>
+</tbody>
+</table>
+<p>Home’s “For a function” block shows <code>dc_01</code>, <code>dc_02</code>, and <code>dc_06</code> because those are the featured decoration packages in file order.</p>
+<h3 id="src%2Fdata%2Freviews.js" tabindex="-1"><code>src/data/reviews.js</code></h3>
+<p>Eight seed reviews. They always appear, merged with anything in <code>localStorage</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Product</th>
+<th>Author</th>
+<th>Stars</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rv_01</code></td>
+<td>Monsoon Rose Bouquet</td>
+<td>Meera Iyer</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>rv_02</code></td>
+<td>Monsoon Rose Bouquet</td>
+<td>Rahul Menon</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>rv_03</code></td>
+<td>Birthday Garden Bunch</td>
+<td>Anika Shah</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>rv_04</code></td>
+<td>Rose and Chocolate Hamper</td>
+<td>Dev Patel</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>rv_05</code></td>
+<td>Sorry, Softly</td>
+<td>Leela Krishnan</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>rv_06</code></td>
+<td>Wedding Mandap and Aisle</td>
+<td>The Rao wedding</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>rv_07</code></td>
+<td>Birthday Stage</td>
+<td>Sana Qureshi</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>rv_08</code></td>
+<td>Peace Lily</td>
+<td>Kiran Das</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="src%2Fdata%2Fdemo.js" tabindex="-1"><code>src/data/demo.js</code></h3>
+<p><code>coupons</code> is <code>BLOOM10</code> at 10 percent.</p>
+<p><code>demoUser</code> is Meera Iyer, <code>usr_demo</code>, <code>guest@bloomstreet.test</code>, phone <code>9845012345</code>, password <code>bloom</code>.</p>
+<p><code>demoAddress</code> is <code>addr_demo</code>, 42 Residency Road, Flat 3, Bengaluru, Karnataka, <code>560025</code>, and it is the default.</p>
+<p><code>demoOrders</code> has two snapshots:</p>
+<ul>
+<li><code>BS-10421</code>, placed 12 October 2026, status <code>shipped</code>. Lines are Monsoon Rose Bouquet and Rose and Chocolate Hamper. Goods ₹3,198, shipping ₹0, GST ₹159.90 at 5 percent, total ₹3,357.90, payment <code>upi</code>, PIN <code>560025</code>. Timeline: placed, packed, shipped.</li>
+<li><code>BS-10427</code>, placed 24 October 2026, status <code>placed</code>. One Birthday Garden Bunch. Goods ₹899, shipping ₹49, GST ₹44.95, total ₹992.95, payment <code>cod</code>. Timeline: placed only, so the cancel button is available.</li>
+</ul>
+<p>Both orders use her user id and mobile, so they show on her account and they also answer a guest lookup with that mobile.</p>
+<hr>
+<h2 id="11.-how-the-shop-looks" tabindex="-1">11. How the shop looks</h2>
+<p><strong>The idea.</strong> One place names the colors and the type. Pages use those names. A second, smaller stylesheet exists only because a few widgets come from Bootstrap.</p>
+<h3 id="tailwind-and-src%2Findex.css" tabindex="-1">Tailwind and <code>src/index.css</code></h3>
+<p>Tailwind is loaded with <code>@import &quot;tailwindcss&quot;</code>. The Vite plugin in <code>vite.config.js</code> reads class names in the source and generates the CSS. A class such as <code>mt-6</code>, <code>grid</code>, <code>lg:grid-cols-2</code>, or <code>text-forest</code> is a Tailwind utility. <code>lg:</code> means the rule starts at Tailwind’s large breakpoint. <code>md:</code> and <code>sm:</code> and <code>xl:</code> are the other breakpoints used in the shop.</p>
+<p>The <code>@theme</code> block defines the names pages are allowed to use as colors and fonts:</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Value</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>paper</code></td>
+<td><code>#f7f3ec</code></td>
+<td>Page background</td>
+</tr>
+<tr>
+<td><code>ink</code></td>
+<td><code>#1c1915</code></td>
+<td>Text</td>
+</tr>
+<tr>
+<td><code>forest</code></td>
+<td><code>#1e4d3a</code></td>
+<td>Actions, the announcement bar, links that are the brand</td>
+</tr>
+<tr>
+<td><code>moss</code></td>
+<td><code>#e7f0e4</code></td>
+<td>Quiet panels, a selected address, a finished timeline step</td>
+</tr>
+<tr>
+<td><code>amber</code></td>
+<td><code>#c45c6a</code></td>
+<td>Sale badge and stars</td>
+</tr>
+<tr>
+<td><code>spine</code></td>
+<td><code>#8c2f2f</code></td>
+<td>Errors, the quiet button, remove</td>
+</tr>
+<tr>
+<td><code>line</code></td>
+<td><code>#e6dcd0</code></td>
+<td>Borders</td>
+</tr>
+<tr>
+<td><code>card</code></td>
+<td><code>#fffdf8</code></td>
+<td>Cards and form panels</td>
+</tr>
+</tbody>
+</table>
+<p><code>--font-serif</code> is Fraunces, then Iowan Old Style, Palatino, and a generic serif. <code>--font-sans</code> is Source Sans 3, then Segoe UI, then a generic sans. Headings in the base layer use the serif. The body uses the sans at <code>1.05rem</code> with line height <code>1.55</code>, on a <code>paper</code> background.</p>
+<p><code>::selection</code> is a pink wash. <code>:focus-visible</code> is a 2 pixel forest outline, so keyboard focus is visible.</p>
+<p>Component classes in the same file, shared by many pages:</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.shop-wrap</code></td>
+<td>A column at most 1120px wide, centered, with a small side gutter</td>
+</tr>
+<tr>
+<td><code>.btn-ink</code></td>
+<td>Forest fill, paper text. Hover turns the fill to ink. Disabled is faded</td>
+</tr>
+<tr>
+<td><code>.btn-line</code></td>
+<td>Ink outline, transparent fill. Hover fills with ink</td>
+</tr>
+<tr>
+<td><code>.btn-quiet</code></td>
+<td>No border, spine-colored text. Used for Remove and similar</td>
+</tr>
+<tr>
+<td><code>.field</code></td>
+<td>Full width, line-colored border, white background, inherited font</td>
+</tr>
+<tr>
+<td><code>.label</code></td>
+<td>The label text above a field</td>
+</tr>
+<tr>
+<td><code>.field-error</code></td>
+<td>Spine-colored message under a field</td>
+</tr>
+<tr>
+<td><code>.skip-link</code></td>
+<td>Off-screen until focused</td>
+</tr>
+</tbody>
+</table>
+<p><code>text-ink/70</code> and similar classes use Tailwind’s opacity modifier on the ink color.</p>
+<h3 id="bootstrap%2C-on-purpose-a-small-slice" tabindex="-1">Bootstrap, on purpose a small slice</h3>
+<p>Bootstrap is a component library. This project uses it for six widgets: the basket drawer (<code>Offcanvas</code>), the account menu (<code>Dropdown</code>), toasts, the cancel dialog (<code>Modal</code>), the FAQ (<code>Accordion</code>), and the quote carousel (<code>Carousel</code>).</p>
+<p><code>src/styles/bootstrap.scss</code> imports Bootstrap’s functions, variables, maps, and mixins, then root, transitions, close, dropdown, accordion, modal, toasts, offcanvas, and carousel. The file comments say why Reboot, the grid, and Bootstrap’s button skins are left out: Tailwind’s Preflight already resets the page, and the shop buttons are <code>.btn-ink</code> and <code>.btn-line</code>.</p>
+<p>Sass is the tool that compiles that SCSS. It is a dependency so Vite can import the file. <code>vite.config.js</code> silences a set of Sass deprecation warnings that come from Bootstrap’s own imports (<code>import</code>, <code>global-builtin</code>, <code>color-functions</code>, <code>if-function</code>).</p>
+<p><code>src/styles/bootstrap-theme.css</code> sets Bootstrap CSS variables to the shop palette: primary forest, body paper and ink, square-ish radius, line-colored borders, card-colored dropdowns, moss hover, forest accordion active state. Extra rules:</p>
+<ul>
+<li><code>.cart-drawer</code> is at most <code>26rem</code> wide, or the viewport when that is smaller</li>
+<li><code>.toast-stack</code> is fixed to the bottom right. A normal toast is forest. <code>.is-error</code> is spine</li>
+<li><code>.nav-account</code> removes the default dropdown-button chrome so the header name looks like a text control</li>
+<li><code>.shop-carousel</code> tints the previous/next icons and the dots to match the page</li>
+</ul>
+<h3 id="public%2Ffavicon.svg" tabindex="-1"><code>public/favicon.svg</code></h3>
+<p>A 32 by 32 forest square with a small flower drawn from circles, close to the petals motif. <code>index.html</code> points at <code>/favicon.svg</code>. Vite serves files in <code>public/</code> at the site root, and copies them into <code>dist/</code> on build.</p>
+<hr>
+<h2 id="12.-files-outside-src" tabindex="-1">12. Files outside <code>src</code></h2>
+<h3 id="package.json" tabindex="-1"><code>package.json</code></h3>
+<p>The package name is <code>flower-shop-frontend</code>, version <code>0.1.0</code>, private, type <code>module</code>. The description calls it a static flower shop with no server. <code>engines.node</code> asks for Node 20 or newer.</p>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>What it runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm run dev</code></td>
+<td><code>vite</code>, the development server with reload</td>
+</tr>
+<tr>
+<td><code>npm run build</code></td>
+<td><code>vite build</code>, writes <code>dist/</code></td>
+</tr>
+<tr>
+<td><code>npm run preview</code></td>
+<td><code>vite preview</code>, serves <code>dist/</code> locally</td>
+</tr>
+<tr>
+<td><code>npm run lint</code></td>
+<td><code>eslint .</code></td>
+</tr>
+</tbody>
+</table>
+<p>Runtime libraries: <code>@fontsource/fraunces</code>, <code>@fontsource/source-sans-3</code>, <code>bootstrap</code>, <code>bootstrap-icons</code>, <code>react</code>, <code>react-dom</code>, <code>react-aria</code>, <code>react-bootstrap</code>, <code>react-router-dom</code>, <code>sass</code>.</p>
+<p><code>react-aria</code> is installed. No file under <code>src/</code> imports it. The widgets that need behavior beyond plain HTML come from <code>react-bootstrap</code>.</p>
+<p>Build libraries: ESLint and its React plugins, Tailwind and <code>@tailwindcss/vite</code>, the React Vite plugin, TypeScript type packages for React (the app itself is JavaScript), and Vite.</p>
+<h3 id="package-lock.json" tabindex="-1"><code>package-lock.json</code></h3>
+<p>The lockfile pins the exact tree <code>npm install</code> reproduces. Change it by changing <code>package.json</code> and running npm, rather than by hand.</p>
+<h3 id="vite.config.js" tabindex="-1"><code>vite.config.js</code></h3>
+<p>Vite is the dev server and the bundler. The config registers two plugins: <code>@vitejs/plugin-react</code> (JSX and refresh) and <code>@tailwindcss/vite</code>. The <code>css.preprocessorOptions.scss.silenceDeprecations</code> list is the Sass warning silence described above. There is no custom <code>base</code> path, so the built site expects to be served from the domain root.</p>
+<p><code>npm run dev</code> and <code>npm run preview</code> answer unknown paths with <code>index.html</code>, which is what a single-page app needs for <code>/shop</code> to load on a fresh request. A host that only serves real files will show its own 404 for <code>/shop</code> unless it is configured to fall back to <code>index.html</code>.</p>
+<h3 id="eslint.config.js" tabindex="-1"><code>eslint.config.js</code></h3>
+<p>ESLint checks <code>.js</code> and <code>.jsx</code> files with the recommended JavaScript rules, <code>eslint-plugin-react</code>, <code>eslint-plugin-react-hooks</code>, and <code>eslint-plugin-react-refresh</code>. The browser global names are allowed. <code>vite.config.js</code> is also allowed Node globals. <code>dist/</code> and <code>node_modules/</code> are ignored. <code>prop-types</code> is off, because the components are not using the PropTypes library. A file may export constants next to components without a refresh warning (<code>allowConstantExport</code>).</p>
+<h3 id="readme.md" tabindex="-1"><code>README.md</code></h3>
+<p>The short start page: what the shop is, how to run it, the demo customer, the route table, and a pointer to this guide.</p>
+<h3 id="node_modules%2F-and-dist%2F" tabindex="-1"><code>node_modules/</code> and <code>dist/</code></h3>
+<p><code>node_modules/</code> holds installed libraries. <code>dist/</code> holds the last production build: one HTML file, the favicon, and hashed CSS and JavaScript. Those hashed names change when the source changes. Edit <code>src/</code>, then build again. Do not edit <code>dist/</code> by hand.</p>
+<hr>
+<h2 id="13.-three-walks-through-the-shop" tabindex="-1">13. Three walks through the shop</h2>
+<h3 id="a-flower%2C-signed-in" tabindex="-1">A flower, signed in</h3>
+<ol>
+<li>Open <code>/</code>. The tab title is Bloom Street. The hero links to Monsoon Rose Bouquet.</li>
+<li>Open <code>/shop/monsoon-rose-bouquet</code>. The tab title gains the product name. Seed notes from Meera Iyer and Rahul Menon are on the page.</li>
+<li>Sign in as <code>guest@bloomstreet.test</code> / <code>bloom</code> if you came from Save. Otherwise stay a guest for the basket. The basket does not require an account.</li>
+<li>Set quantity and choose Add to basket. <code>addCartItem</code> writes the line. <code>bloom-shop</code> fires. The header badge counts the quantity. The drawer opens. A toast names the bouquet and hides itself after 3.2 seconds.</li>
+<li>Open <code>/cart</code>. Apply <code>BLOOM10</code>. The summary shows 10 percent off the goods, then GST on what remains. With only this bouquet, goods after the coupon are above ₹499, so the shipping row estimates standard delivery at ₹0.</li>
+<li>Open <code>/checkout</code>. Enter a contact, or use the signed-in fields. Use PIN <code>560001</code>. The methods become Standard (free at this goods total) and Express (₹99). Choose one. Leave payment on cash on delivery, or switch to UPI or card. The extra card fields are not stored.</li>
+<li>Place the order. The basket is emptied. The next URL is <code>/orders/BS-10432</code> (the number grows with <code>orders.length</code>). The status is Placed. Cancel is available. Refresh the tab. The order is still there, because it is in <code>localStorage</code>.</li>
+</ol>
+<p>PIN <code>194101</code> on a flower basket offers only Remote delivery at ₹149. PIN <code>999999</code> shows “We do not deliver flowers to this PIN code yet.” and the place-order button stays disabled because there is no quote.</p>
+<h3 id="a-function-package" tabindex="-1">A function package</h3>
+<ol>
+<li>Open <code>/decorations</code> and then Wedding Mandap and Aisle, <code>/decorations/wedding-mandap</code>.</li>
+<li>The date input refuses days before today plus 21. The venue is required. Add to basket stores quantity 1 plus the date, venue, and note.</li>
+<li>The cart line has no plus or minus. The summary says event booking and no courier charge. GST on this line is 18 percent.</li>
+<li>At checkout the address section is labeled “Contact address”. After a 6-digit PIN, the only delivery row is Event booking, Free. Placing the order snapshots the event date and venue onto the order item.</li>
+</ol>
+<p>“A different design” on the same page writes an enquiry and does not add a basket line.</p>
+<h3 id="a-guest-who-closed-the-tab" tabindex="-1">A guest who closed the tab</h3>
+<ol>
+<li>Check out while signed out. The success URL includes <code>?phone=</code> the mobile from the form.</li>
+<li>Later, open <code>/contact</code>, enter that order id and mobile, and submit Find an order. <code>findGuestOrder</code> matches both. The order page opens again.</li>
+<li>The same form is at the bottom of an order URL that <code>getOrder</code> refuses. Signing in as Meera also opens <code>BS-10421</code> and <code>BS-10427</code> from <code>/account?tab=orders</code> without a phone query, because <code>userId</code> matches.</li>
+</ol>
+<hr>
+<h2 id="14.-what-stays-inside-the-browser" tabindex="-1">14. What stays inside the browser</h2>
+<p>These choices are deliberate for this phase.</p>
+<ul>
+<li>There is no <code>fetch</code>, no HTTP client, and no mock API. Catalog reads are imports.</li>
+<li>UPI and card fields are component state. The order stores the method name.</li>
+<li>Contact messages and decoration enquiries are arrays in <code>bloom.shop.v1</code>. The shop inbox does not receive them.</li>
+<li>Newsletter addresses are the same kind of array.</li>
+<li>The demo password is plain text in that key.</li>
+<li>Flower stock is a constant in <code>products.js</code>. Placing an order does not decrement it.</li>
+<li>Ratings and <code>reviewCount</code> on the card are constants. A new note shows up in the list only.</li>
+<li>The basket is one basket per browser, shared by whoever uses that browser, including before and after sign-in.</li>
+</ul>
+<p>A later phase can put the same records on an Express server and store them in MongoDB: products, customers, addresses, baskets, orders, and decoration enquiries. The screens can stay. The reads and writes in <code>src/domain/storage.js</code> and the reads in <code>src/domain/catalog.js</code> are the seam where those calls would go. This frontend does not define that server.</p>
+<p>To reset the shop in a browser, remove the <code>bloom.shop.v1</code> key from the site’s local storage. The next load writes the seed again: Meera’s account, her address, her wishlist, her two orders, and an empty basket. Notes, messages, and accounts created in that browser go away with the key.</p>
+
+    </div>
+</body>
+</html>

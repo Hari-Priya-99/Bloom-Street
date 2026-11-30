@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", "Iowan Old Style", Palatino, serif;
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --color-paper: #f7f3ec;
+  --color-ink: #1c1915;
+  --color-forest: #1e4d3a;
+  --color-moss: #e7f0e4;
+  --color-amber: #c45c6a;
+  --color-spine: #8c2f2f;
+  --color-line: #e6dcd0;
+  --color-card: #fffdf8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  ::selection {
+    background: #f0c9c4;
+    color: #1c1915;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1e4d3a;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .shop-wrap {
+    width: min(1120px, calc(100% - 2rem));
+    margin-inline: auto;
+  }
+
+  .btn-ink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    background: #1e4d3a;
+    color: #f7f3ec;
+    padding: 0.7rem 1.1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn-ink:hover {
+    background: #1c1915;
+  }
+
+  .btn-ink:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .btn-line {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid #1c1915;
+    background: transparent;
+    color: #1c1915;
+    padding: 0.7rem 1.1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn-line:hover {
+    background: #1c1915;
+    color: #f7f3ec;
+  }
+
+  .btn-line:disabled,
+  .btn-quiet:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .btn-quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: #8c2f2f;
+    padding: 0.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .field {
+    width: 100%;
+    border: 1px solid #e6dcd0;
+    background: #fff;
+    color: #1c1915;
+    padding: 0.65rem 0.75rem;
+    font: inherit;
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.92rem;
+    font-weight: 650;
+  }
+
+  .field-error {
+    display: block;
+    margin-top: 0.25rem;
+    color: #8c2f2f;
+    font-size: 0.85rem;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 80;
+    background: #1c1915;
+    color: #f7f3ec;
+    padding: 0.6rem 0.9rem;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
